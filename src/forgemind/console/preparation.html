@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-bracket preparation · ForgeMind Console</title>
+<style nonce="__NONCE__">
+  :root {
+    --ink: #162b38; --muted: #526776; --line: #d5dfe2; --paper: #f2f5f6;
+    --teal: #006958; --mint: #e6f6f1; --amber: #844105; --sand: #fff0d9;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font: 100%/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper);
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body, h1, h2, p, fieldset { margin: 0 }
+  h1, h2 { line-height: 1.2; letter-spacing: -.035em }
+  h1 { font-size: clamp(1.65rem, 3vw, 2.15rem) }
+  h2, legend { font-size: 1.15rem; font-weight: 700 }
+  p, small { color: var(--muted); font-size: .9rem }
+  small { font-size: .8125rem }
+  fieldset, legend { padding: 0; border: 0; min-width: 0 }
+  label { font-size: .875rem; font-weight: 600 }
+  button, select, input { font: inherit; color: inherit; accent-color: var(--teal) }
+  button, select, input[type=password] {
+    border: 1px solid #96aab3; border-radius: 8px; background: white;
+    padding: .6rem .85rem; min-height: 44px; min-width: 0;
+  }
+  select, input[type=password] { display: block; width: 100%; margin-top: .3rem; font-weight: 400; font-size: 1rem }
+  input[type=radio], input[type=checkbox] { width: 1.1rem; height: 1.1rem; margin: 0; flex: none }
+  button, select, summary, label:has(input:not(:disabled)) { cursor: pointer }
+  button { font-size: .9rem; font-weight: 650 }
+  button:enabled:hover, .option:has(input:enabled):hover { border-color: var(--teal); background: var(--mint) }
+  .primary { color: white; background: var(--teal); border-color: var(--teal) }
+  .primary:enabled:hover { background: #004e42 }
+  :disabled { cursor: not-allowed }
+  button:disabled { background: #e4eaec; color: #596d78; border-color: transparent }
+  :focus-visible { outline: 3px solid #2775de; outline-offset: 3px }
+  :is(h1, h2, div)[tabindex="-1"]:focus { outline: none }
+  .row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap }
+  .spread { justify-content: space-between }
+  .wrap { width: min(1180px, 94%); margin-inline: auto }
+  .eyebrow, .tag, .axes { font: 650 .75rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .07em }
+  .eyebrow { color: var(--teal) }
+  .tag { background: var(--sand); color: var(--amber); padding: .2rem .5rem; border-radius: 5px }
+  header { background: white; border-bottom: 1px solid var(--line) }
+  header .wrap { min-height: 4.25rem; padding-block: .6rem }
+  .brand { font-weight: 750; letter-spacing: -.035em; font-size: 1.15rem; gap: .55rem }
+  .brand span { font-weight: 450; color: var(--muted) }
+  main { padding-block: 2rem 3rem }
+  main:not(.active) { max-width: 930px; padding-top: clamp(2rem, 12vh, 10rem) }
+  .panel { background: white; border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 3px 8px #15283806 }
+  .bench { display: grid; grid-template-columns: 1.02fr 1fr; overflow: hidden }
+  .bench > * { min-width: 0 }
+  #login, #recovery { padding: clamp(1.5rem, 4vw, 3.5rem); align-self: center }
+  #login h1, #recovery h1 { margin: .45rem 0 1rem }
+  #login label { display: block; margin-top: 1.6rem }
+  #login button, #reload { width: 100%; margin: 1rem 0 }
+  .notice { padding: .85rem 1rem; margin-bottom: 1rem; border-radius: 8px; overflow-wrap: anywhere }
+  #error { color: #8b2e17; background: #ffebe4 }
+  #status { background: var(--mint); color: var(--teal) }
+  #status:empty { display: none }
+  #safety { font-size: .875rem; gap: 1rem }
+  #safety b { font-family: var(--mono) }
+  #safety .unknown { color: var(--muted) }
+  #blocked { margin-top: .4rem }
+  #settings { margin: 1.25rem 0; padding: 1rem 1.25rem }
+  #inputs { display: grid; grid-template-columns: 1fr 1.35fr 1.25fr auto; gap: 1rem; align-items: end }
+  #inputs label { min-width: 0 }
+  #compare { grid-column: 4; grid-row: 1 }
+  #consent { grid-column: 1/-1; padding: .85rem; background: var(--sand); border-radius: 8px }
+  #consent label { display: flex; align-items: start; gap: .6rem; margin-top: .55rem }
+  #stage {
+    display: flex; flex-direction: column; color: #f1fbff; min-height: 410px;
+    background: radial-gradient(ellipse at 55% 45%, #204456, #112938 68%, #102330);
+  }
+  .caption, #camera { padding: 1rem 1.25rem }
+  #stage .eyebrow { color: #80e7d0 }
+  #stage small { color: #c2d7df }
+  .scene { position: relative; flex: 1; min-height: 290px }
+  #model { position: absolute; width: 100%; height: 100% }
+  .active #model { cursor: grab; touch-action: none }
+  .active #model:active { cursor: grabbing }
+  #camera { border-top: 1px solid #ffffff24; gap: .5rem }
+  #camera .row { gap: .35rem }
+  #camera button { background: #ffffff0b; color: white; border-color: #7492a2; min-width: 42px; padding: .4rem }
+  #camera button:hover { background: #325668 }
+  #camera button:focus-visible { outline-color: #8fffea }
+  #camera [data-turn] { font-size: 1.2rem }
+  #comparison { padding: clamp(1rem, 2vw, 1.6rem); align-self: center }
+  #intro, #advice { margin-top: .65rem }
+  #advice { border-left: 3px solid var(--teal); padding: .65rem .9rem; background: #f0f8f6; overflow-wrap: anywhere }
+  #advice strong { font-size: .875rem }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0 }
+  .option { display: flex; align-items: center; gap: .45rem; padding: .65rem; border-radius: 9px; border: 1px solid #adbec6 }
+  .option:has(input:checked) { background: var(--mint); border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal) }
+  .pose { flex-direction: column; gap: .2rem; align-items: stretch; background: #f8fafb }
+  .pose .row { gap: .4rem; font-size: 1rem }
+  .pose canvas { width: 100%; height: 82px }
+  .axes { margin-left: auto; font-weight: 500; color: var(--muted) }
+  .metrics { display: grid; gap: .45rem; border-top: 1px solid var(--line); padding-top: .55rem }
+  .metrics small { display: block; font: 400 .78rem/1.4 system-ui, sans-serif }
+  .metrics b { font: 600 .875rem/1.5 var(--mono) }
+  #review legend { font-size: 1rem }
+  #review .three { margin: .55rem 0 .9rem }
+  #review .option { justify-content: center; min-height: 44px }
+  #decision { flex: 1 1 11rem }
+  #log { padding: 1.25rem; margin-top: 1.25rem }
+  #history { margin-top: .75rem; overflow-wrap: anywhere }
+  details { border-top: 1px solid var(--line); padding: .7rem 0 }
+  summary { font-weight: 600; font-size: .925rem }
+  summary small { display: inline-block; margin-inline-start: .6rem; font-weight: 400 }
+  details p { margin-top: .5rem }
+  code { font: .8rem var(--mono) }
+  @media (max-width: 1060px) {
+    .active .bench { grid-template-columns: minmax(0, 1fr) minmax(490px, 1.35fr) }
+    #inputs { grid-template-columns: 1fr 1fr }
+    #compare { grid-column: 2; grid-row: 2 }
+  }
+  @media (max-width: 850px) {
+    .bench, .active .bench { grid-template-columns: 1fr }
+    main:not(.active) { max-width: 500px; padding-top: 1.25rem }
+    #stage { min-height: 0 }
+    .scene { min-height: clamp(200px, 44vw, 300px) }
+    main:not(.active) .scene { min-height: 175px }
+    #camera, .caption { padding: .65rem 1rem }
+    main { padding-block: 1.25rem }
+  }
+  @media (max-width: 540px) {
+    #inputs { grid-template-columns: 1fr; gap: .75rem }
+    #compare { grid-column: auto; grid-row: auto }
+    #safety { gap: .55rem }
+    header .wrap > small { display: none }
+    .brand { font-size: 1rem }
+    .tag { font-size: .6875rem }
+    #faces { grid-template-columns: 1fr }
+    .pose { display: grid; grid-template-columns: 6.8rem 1fr; gap: .35rem .75rem; align-items: center }
+    .pose canvas { grid-column: 1; height: 58px }
+    .metrics { grid-column: 2; grid-row: 1/3; border: 0; padding: 0; gap: .15rem }
+    #review .option { flex-direction: column; padding-inline: .2rem }
+    #confirm { width: 100% }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row spread">
+    <div class="brand row">
+      <svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+        <path fill="#006958" d="M1 9 17 0 33 9 17 18Z"/>
+        <path fill="#142e3d" d="M1 12 15.5 20V36L1 28Z"/>
+        <path fill="#13957e" d="M18.5 20 33 12V19L25 23.5V32.5L18.5 36Z"/>
+      </svg>
+      <div>ForgeMind <span>Console</span></div>
+      <b class="tag">DEV · Synthetic</b>
+    </div>
+    <small>Local only</small>
+    <button id="logout" hidden>Log out</button>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript to use this local console.</noscript>
+  <div id="error" class="notice" role="alert" tabindex="-1" hidden></div>
+  <div id="status" class="notice" role="status">Checking local session…</div>
+  <section id="setup" hidden>
+    <div class="row spread">
+      <h1 id="title" tabindex="-1">L-bracket preparation</h1>
+      <div class="row" id="safety">
+        <span>Fit <b class="unknown">UNKNOWN</b></span>
+        <span>Print <b class="tag">BLOCKED</b></span>
+        <span>Fake printer · <b id="requests"></b> requests</span>
+      </div>
+    </div>
+    <p id="blocked"></p>
+    <form class="panel" id="settings" method="post" autocomplete="off">
+      <fieldset id="inputs">
+        <label>Input units
+          <select id="units" required>
+            <option value="">Choose units</option>
+            <option value="mm">Millimetres (mm)</option>
+            <option value="in">Inches (in)</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="priority" required>
+            <option value="">Choose priority</option>
+            <option value="contact">Largest ideal contact</option>
+            <option value="height">Shortest height</option>
+          </select>
+        </label>
+        <label>Advice source
+          <select id="mode">
+            <option value="manual">Manual · no model</option>
+            <option value="scripted">Scripted · not AI</option>
+            <option value="ollama">Ollama · local AI</option>
+          </select>
+        </label>
+        <div id="consent" hidden>
+          <p>Owner experiment · gpt-oss:20b is UNQUALIFIED. One local suggestion uses the priority,
+            face IDs and derived measurements only. If unsure, use Manual.</p>
+          <label><input id="local" type="checkbox">
+            For this comparison I confirm SUP-01 separation, a pinned local daemon and model on
+            loopback, cloud disabled and external egress blocked.</label>
+        </div>
+        <button class="primary" id="compare">Compare faces</button>
+      </fieldset>
+    </form>
+  </section>
+  <div class="bench panel">
+    <section id="stage" aria-label="Bracket preview">
+      <div class="row spread caption">
+        <span class="eyebrow">3D view</span>
+        <small id="viewName">Fixed L-bracket</small>
+      </div>
+      <div class="scene">
+        <canvas id="model" role="img" aria-label="Solid L-bracket with a flat base and an upright along the left edge"></canvas>
+      </div>
+      <div class="row spread" id="camera" hidden>
+        <small>Drag to orbit · camera only</small>
+        <div class="row" role="group" aria-label="Rotate camera">
+          <button data-turn="-15,0" aria-label="Rotate left">←</button>
+          <button data-turn="15,0" aria-label="Rotate right">→</button>
+          <button data-turn="0,15" aria-label="Rotate up">↑</button>
+          <button data-turn="0,-15" aria-label="Rotate down">↓</button>
+          <button id="reset">Reset view</button>
+        </div>
+      </div>
+    </section>
+    <form id="login" method="post" autocomplete="off">
+      <div class="eyebrow">L-bracket preparation</div>
+      <h1>Local sign-in</h1>
+      <p>Use the one-time code from your private terminal to open the synthetic workbench.</p>
+      <label>One-time code
+        <input id="code" type="password" required autocomplete="off" spellcheck="false" autocapitalize="none">
+      </label>
+      <button class="primary" id="signin" disabled>Sign in</button>
+      <small>Session only · Ends on logout or after 15 minutes idle. Restart the local console for a new code.</small>
+    </form>
+    <section id="recovery" hidden>
+      <h1>Check local state</h1>
+      <p>Reload and inspect the latest history before submitting anything else.</p>
+      <button class="primary" id="reload">Reload state</button>
+    </section>
+    <section id="comparison" hidden>
+      <div class="row spread">
+        <h2 id="step" tabindex="-1"></h2>
+        <small id="version"></small>
+      </div>
+      <p id="intro"></p>
+      <div id="advice" hidden>
+        <strong id="source"></strong>
+        <p id="explanation"></p>
+      </div>
+      <form id="review" method="post" autocomplete="off">
+        <fieldset id="faces" class="three" aria-label="Face down"></fieldset>
+        <fieldset id="outcomes" hidden>
+          <legend>Review decision</legend>
+          <div class="three">
+            <label class="option"><input type="radio" name="outcome" value="accept" required>Accept</label>
+            <label class="option"><input type="radio" name="outcome" value="reject">Reject</label>
+            <label class="option"><input type="radio" name="outcome" value="defer">Defer</label>
+          </div>
+          <div class="row spread">
+            <p id="decision" aria-live="polite"></p>
+            <button id="confirm" class="primary" disabled>Confirm decision</button>
+          </div>
+        </fieldset>
+      </form>
+      <small>Ideal contact is geometric, not a prediction of adhesion or fit. Decisions never authorize printing.</small>
+    </section>
+  </div>
+  <section class="panel" id="log" hidden>
+    <div class="row spread">
+      <h2>Decision history</h2>
+      <small>DEV · Synthetic · In memory for this session only</small>
+    </div>
+    <div id="history"></div>
+  </section>
+</main>
+<script nonce="__NONCE__">
+"use strict";
+const $ = id => document.getElementById(id);
+const text = (id, value) => { $(id).textContent = value; };
+function element(tag, value = "", className = "") {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  node.className = className;
+  return node;
+}
+const faces = [
+  {name: "base", axes: "XYZ", surface: "Flat underside"},
+  {name: "back", axes: "YZX", surface: "Outer wall"},
+  {name: "side", axes: "ZXY", surface: "L-shaped end"}
+];
+const title = word => word[0].toUpperCase() + word.slice(1);
+
+// Extrude the L outline along Y. The cyclic maps rotate the solid, not the camera.
+const outline = [[0,0], [40,0], [40,4], [4,4], [4,28], [0,28]];
+const home = axes => axes === "XYZ" ? [32, 26] : [135, 34];
+function draw(canvas, axes, [azimuth, elevation]) {
+  const main = canvas === $("model");
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(w * ratio);
+  canvas.height = Math.round(h * ratio);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(ratio, ratio);
+  const a = azimuth * Math.PI / 180, e = elevation * Math.PI / 180;
+  const ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(e), se = Math.sin(e);
+  const scale = Math.min(w / 62, h / (main ? 59 : 52));
+  const orient = (x,y,z) => axes === "XYZ" ? [x,y,z] : axes === "YZX" ? [y,z,x] : [z,x,y];
+  const project = ([x,y,z]) => [ca*x + sa*y, se*(sa*x - ca*y) - ce*z];
+  function path(points, stroke, fill) {
+    ctx.beginPath();
+    for (const [x,y] of points) ctx.lineTo(w/2 + scale*x, h/2 + scale*y);
+    if (fill) {
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  }
+  if (main) {
+    const floor = -orient(20,10,14)[2];
+    for (let i = -80; i <= 80; i += 5) {
+      const ink = i % 20 ? "#8ed3e315" : "#8ed3e32b";
+      path([project([i,-80,floor]), project([i,80,floor])], ink);
+      path([project([-80,i,floor]), project([80,i,floor])], ink);
+    }
+  }
+  const end = y => outline.map(([x,z]) => project(orient(x-20, y-10, z-14)));
+  const front = end(0), back = end(20);
+  ctx.lineJoin = "round";
+  ctx.lineWidth = main ? 1.25 : .8;
+  function surface(points, normal) {
+    const [x,y,z] = orient(...normal);
+    if (ce*(sa*x - ca*y) + se*z <= 1e-8) return;
+    const shade = 44 + 25*z - 10*x + 5*y;
+    path(points, main ? "#b8fff1" : "#175f60", `hsl(171, 54%, ${shade}%)`);
+  }
+  // Inner faces can be occluded by the outer rim; the nearer end cap is last.
+  for (const i of [2,3,0,1,4,5]) {
+    const j = (i+1) % outline.length;
+    const [x,z] = outline[i], [u,v] = outline[j];
+    surface([front[i], front[j], back[j], back[i]], [Math.sign(v-z),0,Math.sign(x-u)]);
+  }
+  surface(front, [0,-1,0]);
+  surface(back, [0,1,0]);
+  if (main) {
+    ctx.translate(48, h-44);
+    ctx.font = "bold 12px monospace";
+    ctx.textAlign = "center";
+    ["X","Y","Z"].forEach((label, i) => {
+      const [x,y] = project([+(i===0), +(i===1), +(i===2)]);
+      ctx.strokeStyle = ctx.fillStyle = ["#ffbf91","#93d4ff","#87f5d5"][i];
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(22*x,22*y);
+      ctx.stroke();
+      ctx.fillText(label, 32*x, 32*y+4);
+    });
+  }
+}
+
+let axes = "XYZ", angle = home(axes), drag = null;
+const model = $("model");
+const redraw = () => draw(model, axes, angle);
+const resize = new ResizeObserver(entries => {
+  for (const {target} of entries) {
+    if (target === model) redraw();
+    else draw(target, target.dataset.axes, home(target.dataset.axes));
+  }
+});
+resize.observe(model);
+function preview(face) {
+  axes = face ? face.axes : "XYZ";
+  angle = home(axes);
+  text("viewName", face ? `${title(face.name)} down · ${axes}` : "Reference · no face selected");
+  redraw();
+}
+function turn(dx, dy) {
+  angle = [(angle[0]+dx) % 360, Math.max(-89, Math.min(89, angle[1]+dy))];
+  redraw();
+}
+for (const button of document.querySelectorAll("[data-turn]")) {
+  button.addEventListener("click", () => turn(...button.dataset.turn.split(",").map(Number)));
+}
+$("reset").addEventListener("click", () => { angle = home(axes); redraw(); });
+model.addEventListener("pointerdown", event => {
+  if (!state || !event.isPrimary || event.button !== 0) return;
+  model.setPointerCapture(event.pointerId);
+  drag = event;
+});
+model.addEventListener("pointermove", event => {
+  if (drag?.pointerId !== event.pointerId) return;
+  turn((event.clientX-drag.clientX)*.55, (drag.clientY-event.clientY)*.55);
+  drag = event;
+});
+model.addEventListener("lostpointercapture", () => { drag = null; });
+
+let state = null, dirty = false, busy = false, expiry;
+const settings = ["units", "priority", "mode"];
+const pending = () => state?.pending && !dirty && settings.every(id => $(id).value === state[id]);
+const number = value => Number(value.toFixed(2)).toString();
+function clearFaces() {
+  for (const canvas of $("faces").querySelectorAll("canvas")) resize.unobserve(canvas);
+  $("faces").replaceChildren();
+}
+function showFaces(poses) {
+  clearFaces();
+  for (const face of faces) {
+    const pose = poses.find(p => p.name === face.name);
+    const card = element(pending() ? "label" : "div", "", "option pose");
+    const heading = element("span", "", "row");
+    if (pending()) {
+      const radio = element("input");
+      radio.type = "radio";
+      radio.name = "face";
+      radio.value = face.name;
+      radio.required = true;
+      heading.append(radio);
+    }
+    heading.append(element("strong", title(face.name)), element("span", face.axes, "axes"));
+    const canvas = element("canvas");
+    canvas.dataset.axes = face.axes;
+    canvas.setAttribute("aria-hidden", "true");
+    const metrics = element("span", "", "metrics");
+    if (pose) {
+      for (const [label, value] of [
+        ["X × Y × Z (mm)", pose.extents_mm.map(number).join(" × ")],
+        ["Ideal contact", `${number(pose.contact_mm2)} mm²`],
+        ["Height (Z)", `${number(pose.extents_mm[2])} mm`]
+      ]) {
+        const item = element("span");
+        item.append(element("small", label), element("b", value));
+        metrics.append(item);
+      }
+    } else metrics.append(element("small", face.surface));
+    card.append(heading, canvas, metrics);
+    $("faces").append(card);
+    resize.observe(canvas);
+  }
+}
+function showHistory(history) {
+  $("history").replaceChildren();
+  if (!history.length) $("history").append(element("p", "No decisions recorded."));
+  for (const entry of history) {
+    const details = element("details");
+    const summary = element("summary", `Rev ${entry.revision} · ${entry.face} · ${entry.outcome}`);
+    summary.append(element("small", entry.time));
+    details.append(summary, element("p", `Units: ${entry.units} · Priority: ${entry.priority} · ` +
+      `Source: ${entry.source} · Suggested: ${entry.suggested ?? "none"} · Reviewed: ${entry.face}`),
+      element("code", `Evidence: ${entry.evidence}`));
+    $("history").prepend(details);
+  }
+}
+function updateDecision() {
+  const {face, outcome} = $("review").elements;
+  const choice = face?.value, action = outcome.value;
+  $("confirm").disabled = !pending() || !choice || !action;
+  text("decision", !choice ? "Select a face to review." :
+    action ? `${title(action)} · ${choice} down` : `${title(choice)} down · choose a decision.`);
+}
+function comparison() {
+  const poses = dirty ? [] : state.poses;
+  const reviewed = !dirty && !state.pending && state.history.length > 0;
+  $("review").reset();
+  preview(null);
+  text("step", pending() ? "Choose the resting face" : reviewed ? "Review recorded" : "Compare three orientations");
+  text("version", `Version ${state.version}`);
+  text("intro", dirty ? "Inputs changed. Compare again before reviewing." :
+    reviewed ? "See the decision below. Compare again for a fresh review." :
+    pending() ? "Select any face to preview it, then confirm your own decision." :
+    "Choose units and a priority to measure this fixed shape. Compare the results before deciding.");
+  text("compare", state.version ? "Compare again" : "Compare faces");
+  $("advice").hidden = !pending();
+  const advice = state.advice;
+  text("source", pending() ? [advice.source, advice.face ? `Suggested: ${advice.face}` : "No suggestion"]
+    .filter(Boolean).join(" · ") : "");
+  text("explanation", pending() ? advice.explanation : "");
+  showFaces(poses);
+  $("outcomes").hidden = !pending();
+  updateDecision();
+}
+function session(active) {
+  document.querySelector("main").classList.toggle("active", active);
+  $("recovery").hidden = true;
+  $("login").hidden = active;
+  for (const id of ["logout", "setup", "camera", "comparison", "log"]) $(id).hidden = !active;
+}
+function clearSession() {
+  clearTimeout(expiry);
+  state = drag = null;
+  session(false);
+  $("login").reset();
+  $("settings").reset();
+  $("review").reset();
+  clearFaces();
+  for (const id of ["blocked", "requests", "history", "source", "explanation", "decision", "version", "status", "error"]) text(id, "");
+  $("error").hidden = true;
+  preview(null);
+  text("viewName", "Fixed L-bracket");
+}
+function showState(data) {
+  if (!data.csrf || !Number.isSafeInteger(data.version) ||
+      typeof data.pending !== "boolean" || !Array.isArray(data.poses) ||
+      ((data.pending || data.poses.length) && (data.poses.length !== 3 ||
+        !faces.every(f => data.poses.some(p => p.name === f.name && p.axes === f.axes))))) {
+    throw new Error("Unexpected preparation state");
+  }
+  state = data;
+  dirty = false;
+  session(true);
+  text("requests", data.requests);
+  text("blocked", `ForgeMind Guardian · ${data.blocked || "No machine record, slice or validated G-code."}`);
+  for (const id of settings) $(id).value = data[id] || (id === "mode" ? "manual" : "");
+  resetConsent();
+  comparison();
+  showHistory(data.history);
+}
+function resetConsent() {
+  $("local").checked = false;
+  $("local").required = $("mode").value === "ollama";
+  $("consent").hidden = !$("local").required;
+}
+function lock(value) {
+  busy = value;
+  for (const id of ["signin", "code", "logout", "reload", "inputs", "faces", "outcomes"]) $(id).disabled = value;
+}
+function warn(message) {
+  text("error", message);
+  $("error").hidden = false;
+  $("error").focus();
+}
+function reconcile(message) {
+  clearSession();
+  $("login").hidden = true;
+  $("recovery").hidden = false;
+  warn(message);
+}
+async function request(path, body) {
+  if (busy) return;
+  lock(true);
+  $("error").hidden = true;
+  text("status", path === "/prepare" ? "Comparing faces…" : "Checking local session…");
+  const started = Date.now();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 120000);
+  try {
+    const options = {cache: "no-store", mode: "same-origin", redirect: "error", signal: controller.signal};
+    if (body) {
+      options.method = "POST";
+      options.headers = {"Content-Type": "application/json"};
+      if (path !== "/login") options.headers["X-CSRF-Token"] = state.csrf;
+      options.body = JSON.stringify(body);
+    }
+    const response = await fetch(path, options);
+    const data = await response.json();
+    text("status", "");
+    if (response.status === 401 || (response.ok && path === "/logout")) {
+      clearSession();
+      if (path === "/login") warn("Sign-in failed. Check the one-time code.");
+      else if (path !== "/state") text("status", "Session ended. Restart the local console for a new code.");
+      return;
+    }
+    if (!response.ok) {
+      if (response.status === 409 || response.status >= 500) {
+        reconcile(response.status === 409 ? "Stale version. This comparison is no longer current." :
+          "The local service failed. The outcome is unknown.");
+      } else warn(path === "/login" ? "Sign-in failed. Check the one-time code." : data.error);
+      return;
+    }
+    if (data.requests !== 0) {
+      reconcile("Stop: the fake printer request count could not be verified as zero.");
+      return;
+    }
+    showState(data);
+    clearTimeout(expiry);
+    expiry = setTimeout(() => {
+      reconcile("Local view locked after 15 minutes.");
+    }, 900000 - (Date.now() - started));
+    if (path === "/review") text("status", `Recorded: ${body.outcome} · ${body.face} down. Printing remains blocked.`);
+    $(path === "/prepare" ? "step" : "title").focus();
+  } catch {
+    reconcile("Could not verify the local response. The outcome is unknown.");
+  } finally {
+    clearTimeout(timeout);
+    lock(false);
+    if (!$("login").hidden) $("code").focus();
+  }
+}
+$("login").addEventListener("submit", event => {
+  event.preventDefault();
+  const code = $("code").value;
+  $("code").value = "";
+  request("/login", {code});
+});
+$("logout").addEventListener("click", () => request("/logout", {}));
+$("reload").addEventListener("click", () => request("/state"));
+$("settings").addEventListener("change", event => {
+  if (event.target !== $("local")) resetConsent();
+  if (!state || busy || dirty || !state.version) return;
+  dirty = true;
+  text("status", "");
+  comparison();
+});
+$("settings").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!state || busy) return;
+  const units = $("units").value, priority = $("priority").value, mode = $("mode").value;
+  const local = mode === "ollama" && $("local").checked;
+  if (!units || !priority || (mode === "ollama" && !local)) return;
+  resetConsent();
+  request("/prepare", {version: state.version, units, priority, mode, local});
+});
+$("review").addEventListener("change", event => {
+  if (event.target.name === "face") {
+    preview(faces.find(f => f.name === event.target.value));
+    for (const radio of $("review").elements.outcome) radio.checked = false;
+  }
+  updateDecision();
+});
+$("review").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!pending() || busy || $("confirm").disabled) return;
+  const {face, outcome} = $("review").elements;
+  request("/review", {version: state.version, face: face.value, outcome: outcome.value});
+});
+window.addEventListener("pagehide", clearSession);
+window.addEventListener("pageshow", event => { if (event.persisted) request("/state"); });
+request("/state");
+</script>
+</body>
+</html>

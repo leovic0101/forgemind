@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "tasks": {
+    "M0-01": {
+      "SUP-01": "partial"
+    },
+    "M0-S1": {
+      "PLT-03": "partial",
+      "PLT-05": "partial",
+      "OPS-01": "partial",
+      "AT-07": "partial",
+      "AT-08": "partial"
+    },
+    "M0-S2": {
+      "GEO-02": "partial"
+    },
+    "M0-S3": {
+      "NET-03": "partial"
+    },
+    "M0-02": {
+      "SEC-01": "partial",
+      "AT-23": "partial"
+    },
+    "M0-03": {
+      "VER-01": "partial",
+      "VER-02": "partial",
+      "AT-29": "partial"
+    },
+    "M0-04": {
+      "VER-02": "partial",
+      "NET-04": "partial"
+    },
+    "M0-05": {
+      "DAT-01": "partial",
+      "DAT-02": "partial",
+      "HITL-05": "partial",
+      "AT-09": "partial"
+    },
+    "M0-06": {
+      "GEO-01": "partial",
+      "GEO-02": "partial",
+      "GEO-03": "partial",
+      "AT-10": "partial"
+    },
+    "M0-07": {
+      "GEO-04": "partial",
+      "GEO-05": "partial",
+      "AT-11": "partial"
+    },
+    "M0-08": {
+      "SLC-01": "partial",
+      "SLC-02": "partial",
+      "AT-14": "partial"
+    },
+    "M0-09": {
+      "MCP-03": "partial",
+      "ACT-09": "partial",
+      "AT-17": "partial"
+    },
+    "M0-10": {
+      "PLT-02": "partial",
+      "PLT-05": "partial",
+      "MCP-02": "partial",
+      "MCP-04": "partial",
+      "AT-07": "partial"
+    },
+    "M0-11": {
+      "PLT-03": "partial",
+      "PLT-06": "partial",
+      "SEC-03": "partial",
+      "AT-08": "partial"
+    },
+    "M0-12": {
+      "HITL-01": "partial",
+      "HITL-02": "partial",
+      "HITL-06": "partial",
+      "AT-26": "partial"
+    },
+    "M0-13": {
+      "NET-03": "partial",
+      "OPS-04": "partial",
+      "AT-03": "partial"
+    },
+    "M0-14": {
+      "SEC-02": "partial",
+      "SEC-03": "partial",
+      "HITL-03": "partial",
+      "AT-24": "partial",
+      "AT-27": "partial"
+    },
+    "M0-15": {
+      "SUP-01": "partial",
+      "NET-01": "partial",
+      "AT-01": "partial"
+    },
+    "M0-16": {
+      "OPS-05": "partial"
+    },
+    "M0-17": {
+      "OPS-04": "partial"
+    },
+    "M0-18": {
+      "SEC-02": "partial",
+      "HITL-04": "partial",
+      "VER-05": "partial"
+    },
+    "M0-19": {
+      "VER-02": "partial"
+    },
+    "M0-20": {
+      "AT-26": "partial"
+    },
+    "M0-21": {
+      "DAT-01": "partial",
+      "GEO-04": "partial",
+      "GEO-05": "partial",
+      "HITL-01": "partial",
+      "HITL-02": "partial",
+      "HITL-05": "partial",
+      "ACT-09": "partial",
+      "AT-09": "partial",
+      "AT-11": "partial",
+      "AT-17": "partial",
+      "AT-26": "partial"
+    },
+    "M0-22": {
+      "PLT-03": "partial",
+      "PLT-05": "partial",
+      "PLT-06": "partial",
+      "SEC-03": "partial",
+      "HITL-02": "partial",
+      "HITL-06": "partial",
+      "AT-07": "partial",
+      "AT-08": "partial",
+      "AT-24": "partial",
+      "AT-26": "partial"
+    },
+    "M0-23": {
+      "SEC-03": "partial",
+      "PLT-03": "partial",
+      "PLT-05": "partial",
+      "PLT-06": "partial",
+      "GEO-04": "partial",
+      "GEO-05": "partial",
+      "HITL-02": "partial",
+      "HITL-06": "partial",
+      "ACT-09": "partial",
+      "AT-07": "partial",
+      "AT-08": "partial",
+      "AT-11": "partial",
+      "AT-17": "partial",
+      "AT-24": "partial",
+      "AT-26": "partial"
+    },
+    "M0-24": {
+      "NET-03": "partial",
+      "OPS-04": "partial",
+      "DAT-01": "partial",
+      "DAT-02": "partial",
+      "HITL-02": "partial",
+      "HITL-05": "partial",
+      "HITL-06": "partial",
+      "ACT-09": "partial",
+      "AT-03": "partial",
+      "AT-09": "partial",
+      "AT-17": "partial",
+      "AT-26": "partial",
+      "AT-27": "partial"
+    }
+  }
+}

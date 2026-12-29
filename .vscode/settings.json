@@ -1,0 +1,30 @@
+{
+  "python.testing.unittestEnabled": true,
+  "python.testing.unittestArgs": [
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "python.analysis.extraPaths": [
+    "./src"
+  ],
+  "python.envFile": "${workspaceFolder}/.vscode/test.env",
+  "chat.agentFilesLocations": {
+    ".github/agents": true,
+    "../shared-copilot/agents": true
+  },
+  "chat.promptFilesLocations": {
+    ".github/prompts": true
+  },
+  "chat.promptFilesRecommendations": {
+    "speckit.analyze": true,
+    "speckit.checklist": true,
+    "speckit.clarify": true,
+    "speckit.constitution": true,
+    "speckit.implement": true,
+    "speckit.plan": true,
+    "speckit.specify": true,
+    "speckit.tasks": true,
+    "speckit.taskstoissues": true
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "folders": [
+    {
+      "path": "."
+    },
+    {
+      "path": "../shared-copilot"
+    },
+    {
+      "path": "../juriscope/juriscope"
+    }
+  ],
+  "settings": {
+    "chat.agentFilesLocations": {
+      ".github/agents": true,
+      "../shared-copilot/agents": true
+    },
+    "chat.promptFilesLocations": {
+      ".github/prompts": true
+    },
+    "chat.promptFilesRecommendations": {
+      "speckit.analyze": true,
+      "speckit.checklist": true,
+      "speckit.clarify": true,
+      "speckit.constitution": true,
+      "speckit.implement": true,
+      "speckit.plan": true,
+      "speckit.specify": true,
+      "speckit.tasks": true,
+      "speckit.taskstoissues": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Walk 2.1.2 - Ask Compass (guarded)",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/guard.py",
+          "ask",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Walk 2.1.2 - Verify Compass safeguards",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/guard.py",
+          "verify",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Walk 2.1.3 - Create Spec Kit package",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/planner.py",
+          "package",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Walk 2.1.4 - Verify and repair draft",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/planner.py",
+          "inspect",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Walk 2.1.4 - Find and propose source fix",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/source.py",
+          "discover",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Walk 2.1.4 - Replay and review source fix",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/source.py",
+          "review",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Walk 2.1.5 - Validate and refresh",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/center.py",
+          "validate",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Walk 2.1.5 - Open dashboard",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/center.py",
+          "snapshot",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Walk 2.1.5 - Final decision (operator only)",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/center.py",
+          "operator",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Walk 2.1.5 - Test dashboard in isolation",
+        "type": "process",
+        "command": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/center.py",
+          "test",
+          "${workspaceFolder:forgemind}",
+          "${workspaceFolder:shared-copilot}"
+        ],
+        "options": {
+          "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
+        },
+        "problemMatcher": [],
+        "runOptions": {
+          "instanceLimit": 1,
+          "reevaluateOnRerun": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false,
+          "showReuseMessage": false
+        }
+      }
+    ]
+  }
+}

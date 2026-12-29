@@ -1,0 +1,18 @@
+{
+  "compass.agent.md": "39d678612af10e92ae3243ef2ffaf6a3308ec6469002faaf1fb7c82194f32916",
+  "atlas.agent.md": "269beb52b227e4b22bd82480c2ffa86144da9cd85607e14e735a4c27cdb8cee9",
+  "forge.agent.md": "e21fdc2357cbae54ae54345cfe5091208b5e3fd211d14dddb484d383a2861d73",
+  "probe.agent.md": "bd36586347aae54e5df440729dac1ae10958c81ed3807bf5d9dbfa1e25ca68aa",
+  "sentinel.agent.md": "942dc7e65e9ecf64b1d136ef4d3990f03dcb7b6b47e09053ec039c5d734d68cb",
+  "anchor.agent.md": "28d9a2030375ab7caf7078eb489203a4373f99f34ff61ae5b84277982abe30b8",
+  "scribe.agent.md": "0b62a5fdf9c45d9a041bb7b16952755872dad377e1a1121188d39cfb2150eb09",
+  "speckit.constitution.agent.md": "6189734215b7e41b1a66df1d65c4aeff02d3fe2ae2d4d484ddf54bc6f88f04fb",
+  "speckit.specify.agent.md": "a911db9f571e8c7e2ec8c22662ab1766639a20a0b448c00a4d0a3e55bf8bebd2",
+  "speckit.clarify.agent.md": "fd2f8d0f2385e5564c2c462da002d50541c7ba7b7b02faa06df41a1f14d1f9d6",
+  "speckit.plan.agent.md": "0e7a50da07dd0bf09e65e30e99d6447b11c16d944f92324cc23cd4aa1a1c2529",
+  "speckit.tasks.agent.md": "cce218fec3e61538746bd4c1d64eb22b542242fa2d2126ba02e3c21e3c645fd6",
+  "speckit.checklist.agent.md": "a127e2a4da8f8a02230a404345348bb39d205c076cd5fe9d211050653b24a4ad",
+  "speckit.analyze.agent.md": "4e9a3e5f94e53fdc20c24a337de1101fb6d91a69ae2a097f7e5feec849c611fa",
+  "speckit.implement.agent.md": "71e659eb89ed88870557da241e58cf9bde415b78b41f562c6619b52fa79893fb",
+  "speckit.taskstoissues.agent.md": "228ca85b20c91ee8b4d7ce02c3372492f2efe70e72ba6db8e893f824c30dc90b"
+}

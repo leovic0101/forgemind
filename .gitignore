@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.gcode
+*.fff
+*.stl
+*.3mf
+*.sqlite*
+evidence/
+private/
+.DS_Store

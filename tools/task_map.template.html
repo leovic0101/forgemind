@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-HASHVALUE'; base-uri 'none'; form-action 'none'">
+<title>ForgeMind · Task map</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui;color:#193447;background:#eff3f6}main{max-width:1600px;margin:auto;padding:clamp(12px,2.3vw,34px)}header{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#102c40;color:white;border-radius:19px;padding:24px 28px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,43px);line-height:1.16;letter-spacing:-1.3px;margin:6px 0}h2{font-size:21px;line-height:1.22;letter-spacing:-.5px}h3,summary{font-size:15px;margin-bottom:6px}header p{color:#ccdee7}small,.eyebrow{font-size:11px;letter-spacing:1.3px;font-weight:750;text-transform:uppercase;color:#547184}header small{color:#89e7c5}button,input,select{font:inherit;color:inherit;border:1px solid #cfdae0;padding:8px 12px;border-radius:9px;background:white;cursor:pointer}button{text-align:left;font-weight:600}input{cursor:text;min-width:110px;flex:1}button:hover{border-color:#007267;background:#effbf7}button:focus-visible,summary:focus-visible,input:focus,select:focus{outline:3px solid #e8a639;outline-offset:2px}#phases button[aria-pressed=true],.tabs button[aria-pressed=true]{background:#0e5261;color:white;border-color:#0e5261}
+#counts{display:flex;gap:6px;flex-wrap:wrap}#counts button{background:#1d3e51;border-color:#426071;color:white;padding:10px 14px;font-size:12px}#counts b{display:block;font-size:26px;line-height:1.2}#counts button:hover,#counts button[aria-pressed=true]{background:#25685e;border-color:#9ae0c9}
+#phases{display:flex;gap:7px;overflow:auto;padding:14px 2px}#phases button{flex:auto;min-width:max-content;font-size:13px}#phases b{font-size:12px;opacity:.8}#filters,.tabs,.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tabs{margin-right:auto}#filters{margin-bottom:14px}#actions{margin:12px 0;display:flex;gap:9px;flex-wrap:wrap}#actions button{flex:1;min-width:240px;border-left:4px solid var(--tone);font-weight:450;padding:10px 15px;font-size:14px}#actions strong{display:block;color:var(--tone)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,29%);align-items:start;gap:14px}section,aside,details{background:white;border-radius:16px;border:1px solid #d9e3e9;min-width:0}section{overflow:hidden}.head{padding:19px 20px 12px}.head p,footer,.muted{color:#506777;font-size:13px;margin-top:6px}.legend{padding:11px 16px;font-size:12px;color:#4b6472}.legend span{margin-right:13px;display:inline-block}#view{overflow:auto;max-height:73vh;min-height:320px;background:radial-gradient(#dce6ea .85px,transparent 1px) 0 0/16px 16px,#f9fbfc;border-block:1px solid #e4ebef;scrollbar-color:#879fae #ecf1f3}#canvas{position:relative;margin:auto}svg{position:absolute;inset:0;pointer-events:none}.node{position:absolute;padding:10px 12px;background:white;border:1px solid #cbd7df;border-left:5px solid var(--tone);box-shadow:0 3px 6px #1b334809;line-height:1.25}.node b{display:block;font-size:14px;letter-spacing:-.15px;margin:6px 0}.node em,.row em{font-size:12px;font-style:normal;color:#526979;font-weight:450}.node.current{outline:3px solid #103b52;outline-offset:2px}.node.dim{opacity:.48}.node.dim:hover,.node.dim:focus{opacity:1}.id{font:700 12px ui-monospace,monospace}.badge{background:var(--light);color:var(--tone);font-weight:700;border-radius:5px;font-size:11px;padding:3px 6px;display:inline-block}.node .badge{float:right}.col{position:absolute;text-align:center;font-size:11px;color:#597184;letter-spacing:1px;font-weight:700}
+.Open{--tone:#51677b;--light:#e8eef3}.Progress{--tone:#175a9c;--light:#e1efff}.Hold{--tone:#9a5200;--light:#fff0d5}.Blocked{--tone:#ad3046;--light:#ffe4e9}.Checked{--tone:#006450;--light:#dbf6ec}.Gate{--tone:#6d4e98;--light:#f0eafe}
+aside{padding:19px;max-height:87vh;overflow:auto;position:sticky;top:10px;overflow-wrap:anywhere}aside h2{margin:10px 0}aside p,details p{font-size:14px;margin:7px 0}aside h3{border-top:1px solid #dde6ec;margin-top:16px;padding-top:13px}.pill{font-size:12px;padding:6px 9px;margin:3px 4px 0 0}.next{padding:11px;border-radius:9px;background:#ebf6f1}.record{border-left:3px solid #abd5ea;padding-left:10px}.row{display:grid;width:100%;grid-template-columns:80px minmax(160px,1fr) 100px 92px 155px;align-items:center;min-width:630px;gap:10px;border:0;border-radius:0;border-bottom:1px solid #e0e7ed;padding:13px}.row.current{background:#e1f2ee}.row .badge{justify-self:start}.empty{padding:35px;color:#526777}
+#tip{position:fixed;z-index:4;max-width:min(380px,95vw);pointer-events:none;background:#102c40;color:white;padding:15px;border-radius:13px;box-shadow:0 10px 30px #0a223638;font-size:13px;line-height:1.4;max-height:88vh;overflow:hidden}#tip p{margin-top:7px}#tip strong{color:#91ecd1}details{padding:14px 20px;margin-top:14px}summary{cursor:pointer;margin:0}code{overflow-wrap:anywhere}footer{padding:8px}#print{display:none}
+@media(max-width:1050px){header{display:block}#counts{margin-top:16px}.layout{grid-template-columns:1fr}aside{position:static;max-height:none}#view{max-height:62vh}.head{padding:15px}}
+@media(max-width:620px){header{padding:15px}#counts button{padding:8px}#counts b{font-size:20px}#search{flex-basis:100%}select{max-width:50%}.tabs{width:100%}.tabs button{font-size:13px}#actions button{min-width:100%}.row{grid-template-columns:65px 1fr 78px;min-width:0;gap:4px}.row em{grid-column:2 / -1}.row b{font-size:14px}}
+@media print{main{padding:0}header{background:white;color:black}header p{color:black}#actions,#counts,#phases,#filters,.layout,details,#tip{display:none!important}#print{display:block}#print div{break-inside:avoid;border-top:1px solid;padding:10px 0}#print p{font-size:12px}}
+</style></head><body><main>
+<header><div><small>ForgeMind　 /　 Delivery plan</small><h1>Task map</h1><p id="stamp"></p></div><div id="counts"></div></header>
+<div id="actions"></div>
+<nav id="phases" aria-label="Project phases"></nav>
+<div id="filters"><div class="tabs"><button id="focus">Task focus</button><button id="graph">Dependency map</button><button id="list">List</button></div>
+<input id="search" type="search" placeholder="Search tasks, evidence or IDs" aria-label="Search all tasks">
+<select id="owner" aria-label="Filter by owner"><option value="">All owners</option></select>
+<select id="status" aria-label="Filter by status"><option value="">All states</option></select>
+<button id="reset">Reset</button></div>
+<div class="layout">
+<section><div class="head"><h2 id="heading"></h2><p id="hint"></p></div>
+<div id="view" tabindex="0" aria-label="Scrollable task diagram and list"></div>
+<div class="legend" id="legend"></div></section>
+<aside id="detail" aria-live="polite" tabindex="-1"></aside>
+</div>
+<details><summary>Compass checkpoint and phase criteria</summary><div id="checkpoint"></div></details>
+<details><summary>How the map stays current</summary>
+<p>This offline snapshot reads the task rows in <code>specs/001-local-print/tasks.md</code> and the exit criteria in <code>plan.md</code> and saved handoffs.jsonl records at generation time. It does not monitor Copilot, people or devices. A checked substep counts as progress. Only a checked parent counts as checked. Neither constitutes product acceptance.</p>
+<p>Arrows go from prerequisite to dependent. Gate nodes group the preceding phase’s tasks for navigation. Gate evidence requires separate review. The simulation gate has no automatic completion rule. Some tasks have development evidence while prerequisites remain open. M0 and P0 run alongside one another.</p>
+<p>Compass records evidence, blockers and the next owner after each handoff. Run ForgeMind Verify or <code>python3 tools/task_map.py</code>, then reload this page. Verify freshness with <code>python3 tools/task_map.py --check</code>. The source fingerprint changes with the backlog or plan. Treat every action described here as a planning entry only.</p></details>
+<footer>Walk 2.1.8 covers orchestration only. M0-02 stays on hold and inspection-only. No export, deployment or printer access is granted.</footer>
+<div id="print"></div><noscript>Enable local JavaScript for the interactive map or read specs/001-local-print/tasks.md in VS Code.</noscript>
+</main><div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="snapshot">TASKDATA</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('snapshot').textContent),T=data.tasks,all=Object.values(T),tasks=all.filter(t=>t.phase!=='Gate'),out=t=>all.filter(x=>x.deps.includes(t.id)),states=['Progress','Blocked','Hold','Open','Checked'],labels={Progress:'Progress',Hold:'Hold',Checked:'Checked',Open:'Open',Blocked:'Blocked',Gate:'Gate'};
+const start=data.last||(tasks.find(t=>t.status==='Blocked')||tasks.find(t=>t.status==='Hold')||tasks[0]).id;
+let chosen=start,mode='focus',phase='',visible=[],edges=[],nodes=new Map();
+const ui=(tag,txt='',cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=txt;return el};
+function button(txt,fn,cls=''){const b=ui('button',txt,cls);b.onclick=fn;return b}
+function press(b,v){b.setAttribute('aria-pressed',String(v))}
+function badge(t){return ui('span',labels[t.status],'badge '+t.status)}
+const dates=tasks.flatMap(t=>t.notes.join(' ').match(/20\d\d-\d\d-\d\d/g)||[]).sort();
+$('stamp').textContent=(dates.length?'Latest dated note · '+dates.at(-1)+'　/　':'')+'Snapshot '+data.revision;
+for(const name of [...new Set(tasks.map(t=>t.owner))].sort())$('owner').add(new Option(name,name));
+for(const s of states)$('status').add(new Option(s,s));
+function clear(){phase='';$('search').value=$('owner').value=$('status').value=''}
+function jump(k){clear();chosen=k;mode='focus';draw();$('filters').scrollIntoView({block:'nearest'});if(innerWidth<1050)$('detail').scrollIntoView({block:'start'})}
+function trail(t,down=false,seen=new Set()){
+ for(const x of down?out(t):t.deps.map(k=>T[k]))if(!seen.has(x.id)){seen.add(x.id);trail(x,down,seen)}return seen}
+function info(t){
+ const d=$('detail');d.replaceChildren(ui('span',t.id+'　','id'),badge(t),ui('h2',t.title),ui('p',t.owner+' · '+(data.phases[t.phase]||'Review gate'),'muted'));
+ d.append(ui('h3','What this needs to do'),ui('p',t.goal));
+ d.append(ui('h3','Work recorded'));
+ if(!t.notes.length)d.append(ui('p',t.checked?'Backlog row checked. No supporting note.':'No progress note recorded.','muted'));
+ t.notes.forEach(n=>d.append(ui('p',n,'record')));
+ d.append(ui('h3','What remains'),ui('p',t.next===t.goal?'The task criteria above remain open. Review prerequisites before starting.':t.next,'next'));
+ for(const [name,arr] of [['Requires',t.deps.map(k=>T[k])],['Feeds into',out(t)]]){
+ d.append(ui('h3',name+' · '+arr.length));if(!arr.length)d.append(ui('p','None listed','muted'));
+ for(const x of arr)d.append(button(x.id+' · '+x.title+' · '+x.status,()=>jump(x.id),'pill'))}
+ const impact=[...trail(t,true)].filter(k=>T[k].phase!=='Gate');
+ if(impact.length)d.append(ui('p',impact.length+' downstream tasks across all paths. This is dependency reach, not a count of confirmed blockers.','muted'));
+ d.append(ui('h3','Traceability'),ui('p',t.refs),ui('p',[t.area,t.line?'tasks.md · line '+t.line:'Phase grouping'].filter(Boolean).join('　/　'),'muted'));
+ d.scrollTop=0;
+}
+const tip=$('tip');
+function hide(){tip.hidden=true}
+function preview(t,b){
+ const cut=s=>s.length>146?s.slice(0,143)+'…':s;
+ tip.replaceChildren(ui('strong',t.id+' · '+t.owner+' · '+t.status),ui('p',cut(t.goal)),ui('p','Recorded · '+cut(t.notes.at(-1)||'No progress note')),ui('p','Next · '+cut(t.next===t.goal?'Meet the task criteria above.':t.next)),ui('p','Requires · '+(t.deps.join(', ')||'None listed')));
+ tip.hidden=false;
+ const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(6,Math.min(innerWidth-w-6,r.right+w+18<innerWidth?r.right+10:r.left-w-10))+'px';
+ tip.style.top=Math.max(6,Math.min(innerHeight-h-6,r.top-24))+'px';
+}
+function wire(b,t){
+ b.dataset.id=t.id;b.setAttribute('aria-label',t.id+' '+t.title+' '+t.status+' '+t.owner);
+ b.onmouseenter=()=>preview(t,b);b.onmouseleave=b.onblur=hide;b.onfocus=()=>preview(t,b);
+ b.onclick=()=>{hide();chosen=t.id;if(mode==='focus'){draw();}else{info(t);highlight()}if(innerWidth<1050)$('detail').scrollIntoView({block:'start'})};
+ nodes.set(t.id,b)
+}
+function highlight(){
+ const t=T[chosen],near=new Set([...t.deps,...out(t).map(x=>x.id)]);
+ for(const [id,b] of nodes){b.classList.toggle('current',id===chosen);b.classList.toggle('dim',mode==='graph'&&nodes.has(chosen)&&!near.has(id)&&id!==chosen);b.setAttribute('aria-pressed',String(id===chosen))}
+ for(const [a,b,e] of edges){let active=a===chosen||b===chosen;e.setAttribute('stroke',active?'#006e69':'#9aaebb');e.setAttribute('stroke-width',active?2.7:1.3);e.setAttribute('marker-end',active?'url(#on)':'url(#off)');if(active)e.parentNode.append(e)}
+}
+function diagram(groups,focus){
+ const view=$('view'),c=ui('div');c.id='canvas';view.append(c);
+ const W=201,H=108,dx=W+66,dy=135,n=Math.max(...groups.map(x=>x.length)),width=dx*groups.length-66+38,top=focus?42:80,height=top+n*dy+10,pos=new Map();
+ c.style.width=width+'px';c.style.height=height+'px';
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('width',width);svg.setAttribute('height',height);svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<defs><marker id="on" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006e69"/></marker><marker id="off" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#9aaebb"/></marker></defs>';c.append(svg);
+ groups.forEach((col,i)=>{
+ const x=19+dx*i,lab=ui('div',focus?['REQUIRES','SELECTED TASK','FEEDS INTO'][i]:'LAYER '+(i+1),'col');
+ Object.assign(lab.style,{top:'13px',left:x+'px',width:W+'px'});c.append(lab);
+ if(!col.length){const none=ui('div','None listed','col');Object.assign(none.style,{top:top+n*dy/2+'px',left:x+'px',width:W+'px'});c.append(none)}
+ col.forEach((t,j)=>{
+ const y=top+dy*(j+(n-col.length)/2);pos.set(t.id,{x,y:y+H/2,i});
+ const b=ui('button','','node '+t.status);b.append(badge(t),ui('span',t.id,'id'),ui('b',t.title),ui('em',t.owner));wire(b,t);
+ Object.assign(b.style,{top:y+'px',left:x+'px',width:W+'px',height:H+'px'});c.append(b);
+ })});
+ let lane=0;
+ for(const [id,q] of pos)for(const dep of T[id].deps){
+ const p=pos.get(dep);if(!p||focus&&id!==chosen&&dep!==chosen)continue;
+ const e=document.createElementNS(svg.namespaceURI,'path'),x=p.x+W,y=p.y,X=q.x-4,Y=q.y;
+ let path='M'+x+' '+y;
+ if(q.i-p.i===1)path+=' C'+(x+35)+' '+y+' '+(X-35)+' '+Y+' '+X+' '+Y;
+ else{const k=lane++%8,v=34+5*k;path+=' H'+(x+12+k*4)+' V'+v+' H'+(X-12-k*4)+' V'+Y+' H'+X}
+ e.setAttribute('d',path);e.setAttribute('fill','none');e.setAttribute('stroke-linejoin','round');svg.append(e);edges.push([dep,id,e])
+ }
+}
+function graph(){
+ const set=new Set(visible.map(t=>t.id)),external=new Set(visible.flatMap(t=>t.deps).filter(k=>!set.has(k)));
+ const list=[...[...external].map(k=>T[k]),...visible],ranks=new Map();
+ function rank(t){if(!ranks.has(t.id))ranks.set(t.id,1+Math.max(-1,...t.deps.filter(k=>set.has(k)||external.has(k)).map(k=>rank(T[k]))));return ranks.get(t.id)}
+ const groups=[];for(const t of list)(groups[rank(t)]??=[]).push(t);diagram(groups,false);
+}
+function draw(){
+ hide();edges=[];nodes.clear();const q=$('search').value.toLowerCase().trim(),s=$('status').value,o=$('owner').value;
+ visible=tasks.filter(t=>(!phase||t.phase===phase)&&(!s||t.status===s)&&(!o||t.owner===o)&&(!q||[t.id,t.title,t.goal,t.next,t.refs,t.owner,...t.notes].join(' ').toLowerCase().includes(q)));
+ const view=$('view');view.replaceChildren();view.scrollTop=view.scrollLeft=0;
+ if(mode!=='focus'&&visible.length&&!visible.includes(T[chosen]))chosen=visible[0].id;
+ const t=T[chosen];info(t);
+ for(const id of ['focus','graph','list'])press($(id),id===mode);
+ $('counts').replaceChildren();for(const label of ['All tasks',...states]){
+ const b=button(label,()=>{clear();$('status').value=label==='All tasks'?'':label;mode='list';draw()});
+ b.prepend(ui('b',String(label==='All tasks'?tasks.length:tasks.filter(x=>x.status===label).length)));press(b,mode==='list'&&(s||'All tasks')===label&&!phase&&!q&&!o);$('counts').append(b)}
+ $('phases').replaceChildren();
+ for(const [id,title] of [['','All phases'],...Object.entries(data.phases)]){
+ const b=button(id||title,()=>{clear();phase=id;mode='graph';draw()});b.title=title; b.setAttribute('aria-label',(id+' '+title).trim());if(id)b.append(ui('b','　'+tasks.filter(x=>x.phase===id).length));press(b,phase===id);$('phases').append(b)}
+ const context=phase?phase+' · '+data.phases[phase]:'All phases';
+ $('heading').textContent=mode==='focus'?t.id+' · '+t.title:context+' · '+visible.length+' tasks';
+ $('hint').textContent=mode==='focus'?'Direct dependencies only. Hover or focus for a preview. Select a card to follow the chain.':mode==='graph'?'Scroll across layers. Select a task to highlight direct links. Prerequisites outside the filter are included for context.':'Select a row for evidence and next steps. Choose Task focus to trace the selected item.';
+ if(mode==='focus')diagram([t.deps.map(k=>T[k]),[t],out(t)],true);
+ else if(!visible.length){view.append(ui('p','No matching tasks. Clear a filter or reset the view.','empty'));$('detail').replaceChildren(ui('p','No task selected.'))}
+ else if(mode==='graph')graph();
+ else for(const a of visible){
+ const b=ui('button','','row '+a.status);b.append(ui('span',a.id,'id'),ui('b',a.title),badge(a),ui('em',a.owner),ui('em','Needs '+(a.deps.join(', ')||'—')));wire(b,a);view.append(b)}
+ highlight();
+ if(mode!=='list'&&nodes.has(chosen)){
+ const b=nodes.get(chosen);view.scrollLeft=b.offsetLeft-(view.clientWidth-b.offsetWidth)/2;view.scrollTop=b.offsetTop-(view.clientHeight-b.offsetHeight)/2}
+}
+for(const a of tasks.filter(t=>['Hold','Blocked'].includes(t.status))){
+ const b=button('',()=>jump(a.id),a.status);b.append(ui('strong',a.id+'　·　'+a.status+'　→　'+a.owner),ui('span',a.title+'　·　'+out(a).length+' direct dependents'));$('actions').append(b)}
+const logged=tasks.filter(t=>t.status==='Progress');
+const history=button('',()=>{clear();mode='list';$('status').value='Progress';draw()},'Progress');
+history.append(ui('strong','Development evidence　→'),ui('span',logged.length+' tasks show progress. Holds and blockers appear separately.'));$('actions').append(history);
+$('legend').append(ui('span','→  Prerequisite to dependent'));for(const s of states.concat('Gate'))$('legend').append(badge({status:s}));
+$('checkpoint').append(ui('p',data.checkpoint));for(const t of all.filter(x=>x.phase==='Gate'))$('checkpoint').append(ui('p',t.id+' · '+t.goal));
+for(const t of tasks){const d=ui('div');d.append(ui('b',t.id+' · '+t.title+' · '+t.owner+' · '+t.status),ui('p','Requires '+(t.deps.join(', ')||'—')),ui('p',t.goal),ui('p',t.notes.join(' ')),ui('p','Remaining · '+t.next));$('print').append(d)}
+for(const m of ['focus','graph','list'])$(m).onclick=()=>{mode=m;if(m==='focus')clear();draw()};
+$('reset').onclick=()=>jump(start);
+$('search').oninput=()=>{mode='list';draw()};
+for(const k of ['owner','status'])$(k).onchange=()=>{mode='list';draw()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+window.addEventListener('scroll',hide,true);window.addEventListener('resize',hide);
+draw();
+</script></body></html>

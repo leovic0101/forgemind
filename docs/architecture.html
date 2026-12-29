@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ForgeMind · Anatomy of a refusal</title>
+  <style>
+    body { margin: 0; color: #182d35; background: #f6f5ee; font-family: system-ui, sans-serif; line-height: 1.6 }
+    main { max-width: 68rem; margin: auto; padding: 4% }
+    header { border-top: .4rem solid #12695b; padding-top: 1rem }
+    h1 { font-size: 3rem; line-height: 1.1; margin: .4em 0 }
+    h2 { margin-top: 2rem }
+    p { max-width: 70ch }
+    a { color: #086558; font: bold .84rem monospace; white-space: nowrap; text-underline-offset: .2em }
+    :focus-visible { outline: .2rem solid #bd4800; outline-offset: .2rem }
+    header strong, .flow span { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem }
+    figure { margin: 2rem 0; padding: 1.2rem; background: #16343b; color: white; border-radius: 1rem }
+    figcaption { font-weight: bold; margin-bottom: .6rem }
+    figcaption a { color: #a2e8ce }
+    input { width: 1.2rem; height: 1.2rem; vertical-align: middle; accent-color: #12584e }
+    label { padding: .5em; cursor: pointer }
+    .flow { padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(3, 1fr); list-style: none }
+    .flow li { animation: trace 14s infinite }
+    .flow li, .risks li { background: white; color: #182d35; border-radius: .6rem; padding: 1rem; border-left: .4rem solid #b7d6cc }
+    .flow strong, .risks strong { display: block; margin-bottom: .3rem; font-size: 1.12rem }
+    .flow a, .risks a { display: block; margin-top: .5rem }
+    .flow .entry, .flow .core, .flow .stop, .flow .check { grid-column: span 3 }
+    .flow .core { animation-delay: 2s }
+    .flow .store { animation-delay: 4s }
+    .flow .worker { animation-delay: 6s }
+    .flow .draft { animation-delay: 8s }
+    .flow .stop { animation-delay: 10s; border-left-color: #bc4508 }
+    .flow .check { animation-delay: 12s }
+    @keyframes trace { 0%, 14%, 100% { background: white } 4%, 11% { background: #ffe5ac } }
+    #pause:checked ~ .flow li { animation-play-state: paused }
+    @media (prefers-reduced-motion: reduce) { .flow li { animation: none } }
+    .risks { padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); list-style: none }
+    .risks li { border-left-color: #bc4508 }
+    #evidence { padding-left: 1.8rem }
+    #evidence li { padding: .8rem; border-top: 1px solid #bcc9c5; overflow-wrap: anywhere }
+    #evidence strong { color: #13594c; margin-right: .6em }
+    #evidence code { display: block; margin: .35em 0 }
+    #evidence li:target { background: #ffebc3; outline: 2px solid #924307 }
+    @media (max-width: 48rem) {
+      h1 { font-size: 2.1rem }
+      .flow, .risks { grid-template-columns: 100% }
+      .flow .entry, .flow .core, .flow .stop, .flow .check { grid-column: auto }
+    }
+    @media print { .flow li { animation: none } li { break-inside: avoid } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <strong>ForgeMind · 02 / Architecture</strong>
+    <h1>Anatomy of a refusal</h1>
+    <p>M0 is a development design for synthetic inputs. The contracts describe intended controls, not observed behavior or product acceptance. <a href="#E1">VERIFIED E1</a> <a href="#E2">VERIFIED E2</a></p>
+  </header>
+
+  <figure>
+    <figcaption>Full M0 design · Follow a simulated job to the refusal and its check. Highlights show reading order, not live traffic. <a href="#E3">VERIFIED E3</a></figcaption>
+    <input id="pause" type="checkbox"/><label for="pause">Pause animation</label>
+    <ol class="flow">
+      <li class="entry"><span>Proposed</span><strong>01 · ForgeMind Console</strong>Terminal or authenticated loopback web view → one service. Neither interface owns policy. <a href="#E4">VERIFIED E4</a></li>
+      <li class="core"><span>Proposed</span><strong>02 · ForgeMind Core</strong>Bind the operator to the job. Coordinate storage, inspection and suggestions. <a href="#E5">VERIFIED E5</a></li>
+      <li class="store"><span>Existing</span><strong>03 · ForgeMind Ledger</strong>Internal SQLite storage for originals, revisions, reports and DEV decisions. Console authorization is still planned. <a href="#E5">VERIFIED E5</a> <a href="#E21">VERIFIED E21</a></li>
+      <li class="worker"><span>Proposed</span><strong>04 · ForgeMind Print</strong>Bounded geometry and explicit units → isolated worker. Keep the export writer separate. <a href="#E6">VERIFIED E6</a> <a href="#E7">VERIFIED E7</a></li>
+      <li class="draft"><span>Proposed</span><strong>05 · ForgeMind Agent</strong>Derived measurements and candidate IDs → untrusted proposal. No authority to adopt it. <a href="#E8">VERIFIED E8</a></li>
+      <li class="stop"><span>Existing</span><strong>06 · ForgeMind Guardian → BLOCKED</strong>Refusal only. No adapter, address, credential or dispatch route. <a href="#E3">VERIFIED E3</a> <a href="#E22">VERIFIED E22</a></li>
+      <li class="check"><span>Proposed</span><strong>07 · ForgeMind Verify</strong>Require an empty recording fake on both success and failure. A test cannot supply human consent. <a href="#E9">VERIFIED E9</a> <a href="#E3">VERIFIED E3</a></li>
+    </ol>
+  </figure>
+
+  <section>
+    <h2>Design choices · local evidence only</h2>
+    <p><strong>One service or two?</strong> Prefer one service with thin interfaces over duplicating the workflow. Comparing the two decision histories then tests whether the interfaces drift, rather than treating similar screens as proof of parity. <a href="#E10">INFERRED E10</a></p>
+    <p><strong>Scripted or live?</strong> The owner reports <code>gpt-oss:20b</code> with MXFP4 quantization. Use a scripted stand-in for automated checks. Reserve the local model for the demo and label it unqualified until comparison with Qwen3. <a href="#E11">CONFIRMED E11</a> <a href="#E12">VERIFIED E12</a></p>
+    <p><strong>What the contract review found.</strong> The proposal format permits one offered candidate and known report keys, not new measurements. Even a structurally valid ranking can be poor; leave adoption to the operator. <a href="#E13">VERIFIED E13</a> <a href="#E14">VERIFIED E14</a></p>
+    <p><strong>Separate terminal rehearsal.</strong> M0-21 computes dimensions directly from one fixed shape. The terminal review uses a temporary in-memory ledger, without invoking an STL worker or the model. <a href="#E24">VERIFIED E24</a></p>
+    <p><strong>Optional suggestion.</strong> M0-22 adds a scripted stand-in and an owner-operated local model experiment to the fixed shape only. Invalid suggestions must leave manual review available. The recorded M0-22 tests used a script and a recording fake, not live inference. <a href="#E25">VERIFIED E25</a> <a href="#E26">VERIFIED E26</a></p>
+    <p><strong>M0-S1 · Read the two clocks separately.</strong> The first attempt stopped at an unscored control. For later summaries, distinguish the first generated chunk from the first answer. Score maximum contact first, then minimum height on ties. This is not a test of height-first advice. <a href="#E27">VERIFIED E27</a> <a href="#E28">VERIFIED E28</a> <a href="#E29">INFERRED E29</a></p>
+    <p><strong>Evidence still needed.</strong> Check both unscored controls and the memory-pressure record separately. A summary cannot establish structured-output enforcement or sustained memory behavior. The 15-second reference is not a gate. <a href="#E28">VERIFIED E28</a> <a href="#E30">VERIFIED E30</a> <a href="#E31">VERIFIED E31</a></p>
+    <p><strong>STL worker blocked.</strong> The oversized stream was rejected, but the memory-limit attempts failed. An offline guest is a candidate for file processing. Its ability to enforce the limit remains unproven. <a href="#E23">VERIFIED E23</a> <a href="#E15">ASSUMED E15</a></p>
+  </section>
+
+  <section>
+    <h2>Fixed-bracket preparation · Development contracts</h2>
+    <p><strong>M0-23 · Check the priority, not just the format.</strong> For contact, maximize area; for height, minimize Z. Verify the cited field and winning face independently. Build the explanation from current ForgeMind Ledger measurements, not the model’s prose. Withhold conflicting advice and let the operator choose manually. <a href="#E32">VERIFIED E32</a> <a href="#E33">VERIFIED E33</a> <a href="#E34">VERIFIED E34</a></p>
+    <p><strong>Separate advice from the decision.</strong> Each comparison must invalidate earlier choices. Require the current version for a change and reject stale or repeated submissions. Keep history in the session only. Even a reviewed pose leaves fit UNKNOWN and ends at simulated refusal. <a href="#E33">VERIFIED E33</a> <a href="#E35">VERIFIED E35</a></p>
+    <p><strong>M0-24 · One session, not persistent login.</strong> The design binds to numeric loopback on a temporary port. Exchange a one-time terminal code for a fresh session. Require exact Host, same-origin POST, JSON and cross-site request forgery protection for changes. Logout or 15 minutes idle ends access. These are controls to test, not interface qualification. <a href="#E36">VERIFIED E36</a> <a href="#E37">VERIFIED E37</a></p>
+  </section>
+
+  <section>
+    <h2>Risk → control → remaining exposure</h2>
+    <ol class="risks">
+      <li><strong>Remote inference</strong>Pin the model and loopback endpoint; reject redirects and pulls. A compromised host can still defeat local checks. <a href="#E16">VERIFIED E16</a></li>
+      <li><strong>Terminal exposure</strong>Use a trusted private terminal. An observer could steal the code. Check that a reused code or expired session cannot change state or start inference. <a href="#E38">VERIFIED E38</a></li>
+      <li><strong>Stale evidence</strong>After units change, invalidate the report and draft together. Keep the history, but reject a reused decision even if the units change back. <a href="#E17">VERIFIED E17</a></li>
+      <li><strong>Export escape</strong>Only create new files under the approved root and refuse links. A copy outside the service can still be replaced or misused. <a href="#E18">VERIFIED E18</a></li>
+    </ol>
+    <p><strong>Later · not a route through M0.</strong> The release plan separates advisory validation from supervised hardware work. P4 calls for simulation before single-tool qualification. <a href="#E19">VERIFIED E19</a> <a href="#E20">VERIFIED E20</a></p>
+  </section>
+
+  <section>
+    <h2>Evidence register</h2>
+    <ol id="evidence">
+      <li id="E21"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>This is internal storage, not an authenticated Console service.</q></li>
+      <li id="E22"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Empty request list observed in these tests only. End-to-end coverage awaits M0-14.</q></li>
+      <li id="E23"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>records measured oversized-input rejection and the failed memory-limit attempts. The owner selected an offline guest for evaluation only.</q></li>
+      <li id="E24"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Compare three faces of a fixed L bracket in the terminal. In-memory decisions only. No STL input, export, AI or device access.</q></li>
+      <li id="E25"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>`--scripted` is offline; `--ollama` requires explicit local-only confirmation. One advisory choice, no automatic selection. Tested with a scripted source and recording loopback fake only. Live model unverified.</q></li>
+      <li id="E26"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Unavailability, invalid responses or missing evidence withhold the suggestion
+and visibly return control to the operator.</q></li>
+      <li id="E1"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Design for synthetic development only. These are required
+controls and planned negative tests, not observations or release evidence.</q></li>
+      <li id="E2"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>M0 produces no release evidence and records no requirement acceptance.</q></li>
+      <li id="E3"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>A print request terminates in ForgeMind Guardian. There is no device
+   adapter, address, credential, dispatch operation or route. ForgeMind Verify
+   observes the fake and checks development assertions, never human consent.</q></li>
+      <li id="E4"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>The terminal and authenticated loopback web UI use one ForgeMind
+   Core service. Neither front end owns policy or writes the database directly.</q></li>
+      <li id="E5"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>ForgeMind Core binds actor and job scope, and asks ForgeMind Ledger to
+   commit originals, revisions, reports and DEV decisions. Only trusted local
+   service code can open that store. A file digest does not authorize access.</q></li>
+      <li id="E6"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>ForgeMind Print receives bounded bytes and explicit units in an isolated
+   worker without network, credentials, store or export access.</q></li>
+      <li id="E7"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>A separate
+   restricted writer exports the reviewed geometry and manifest only.</q></li>
+      <li id="E8"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>ForgeMind Agent receives derived measurements and scoped candidate IDs.
+   A scripted fake or the pinned loopback model returns untrusted proposals.
+   Neither can update measurements, adopt a choice or authorize an action.</q></li>
+      <li id="E9"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>ForgeMind Verify checks an empty recording fake after
+successes and failures. Compare ledger histories across the two interfaces</q></li>
+      <li id="E10"><strong>INFERRED</strong> <a href="#E4">VERIFIED E4</a> <a href="#E9">VERIFIED E9</a></li>
+      <li id="E11"><strong>CONFIRMED</strong><span>Owner</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>Model `gpt-oss:20b`. Architecture `gpt-oss`, 20.9B parameters, quantization MXFP4</q></li>
+      <li id="E12"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>A scripted stand-in model drives all automated tests. The live model is an unqualified candidate until the PLT-04 comparison with a Qwen3 candidate (T08), and the interface says so.</q></li>
+      <li id="E13"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>one offered string ID and
+a nonempty list of distinct string keys present for that candidate. No prose,
+new numbers, file references, actions or extra fields.</q></li>
+      <li id="E14"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Restrict output to known candidate IDs and cited keys; display only current Ledger measurements. | A valid ranking can still be poor.</q></li>
+      <li id="E15"><strong>ASSUMED</strong><span>M0-S2: run an oversized synthetic input in the isolated worker. Measure peak memory against 2 GiB and termination time against 60 seconds; document any unenforceable limit.</span></li>
+      <li id="E16"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Pin model digest and numeric loopback endpoint, disable cloud, proxies, redirects and pulls; enforce egress outside the model. | Compromised local inference or host.</q></li>
+      <li id="E17"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>A units change makes both stale in the same SQLite
+  transaction. Retain historical bytes and links. Reject stale or foreign
+  references even when the bytes or units match again.</q></li>
+      <li id="E18"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Fixed approved root, generated names, no-follow component traversal and exclusive creation, no parent creation. | External replacement or copying after export.</q></li>
+      <li id="E19"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P3 — advisory release | Deterministic validation and offline recovery.</q></li>
+      <li id="E20"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P4 — supervised single tool | Broker and exclusive adapter. AT-18–21 in simulation, then AT-22 for each enabled single-tool configuration.</q></li>
+      <li id="E27"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>The first `back` control aborted with `INVALID_INPUT: unexpected stream frame` (exit 1); zero scored trials.</q></li>
+      <li id="E28"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Record first generated and first answer chunk latency separately, never
+the chunks. Count invalid or length-limited proposals against both rates.
+Quality means choosing the largest contact area, then the lowest Z on ties.
+The 15 s target is descriptive, not a gate. No model output is actionable.</q></li>
+      <li id="E29"><strong>INFERRED</strong> <a href="#E28">VERIFIED E28</a> <a href="#E32">VERIFIED E32</a></li>
+      <li id="E30"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Two unscored warm-up controls constrain the same prompt to different single
+candidate IDs. Observed compliance is evidence, not proof of enforcement.</q></li>
+      <li id="E31"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Stop on critical or unknown host pressure. | Point samples can miss transient pressure; compliance does not establish model qualification.</q></li>
+      <li id="E32"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>require `mm` or `in`, priority `contact` (largest contact, then shortest Z)
+or `height` (shortest Z, then largest contact), and source `manual`,
+`scripted` or `ollama`. Only `ollama` requires a fresh explicit local-only
+confirmation, including SUP-01, cloud disabled and external egress blocked.</q></li>
+      <li id="E33"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Every comparison creates a fresh revision and invalidates previous choices.
+Check the model's cited priority field and winning face independently.
+Derive the explanation and tradeoff from current Ledger measurements only.
+Keep source and suggestion separate from reviewed pose and outcome.</q></li>
+      <li id="E34"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Reject stale writes and withhold conflicting advice; preserve manual review.</q></li>
+      <li id="E35"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Each mutation requires
+the current integer version, starting at 0. Increment on success, reject
+stale or replayed submissions. Retain DEV history only for this session.
+Fit is UNKNOWN; only a simulated Guardian refusal is available.</q></li>
+      <li id="E36"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>M0-24 is an owner-started, single-session loopback development tool, not
+the persistent-login M0-13 service. Bind to 127.0.0.1 on an ephemeral port.
+One-time terminal code exchanged by same-origin POST for a fresh HttpOnly
+SameSite=Strict session. Require exact Host, exact Origin on POST, JSON,
+CSRF and live session for mutations. No permissive CORS or external assets.
+Only the login shell is public. Logout or 15 minutes idle ends the session;</q></li>
+      <li id="E37"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Session-only synthetic Web Console. Local sign-in, interactive 3D and side-by-side review, explicit decisions, history and refusal using the same service. Not M0-13 or interface qualification.</q></li>
+      <li id="E38"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Local malware or terminal observers could steal access. Use only a trusted private development terminal. | Wrong Host, foreign Origin, missing CSRF, reused code, expired session, unknown routes and duplicate fields must not change state or start inference.</q></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
