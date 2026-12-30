@@ -7,6 +7,12 @@ Open **ForgeMind.code-workspace** in VS Code. Use Python 3.9+ and run **Tasks �
 
 Start with [requirements](specs/001-local-print/spec.md), [implementation plan](specs/001-local-print/plan.md), [tasks](specs/001-local-print/tasks.md) and [validation](specs/001-local-print/VALIDATION.md). See [team and cross-project sharing](docs/agents/Team.md).
 
+## Walk 2.1.9 · M0-04 remains open
+
+[Review the handoff record](specs/001-local-print/handoffs.jsonl) · [Remediation checklist](docs/agents/m0-04-remediation.md) · [Walk release](https://github.com/leovic0101/shared-copilot/releases/tag/v2.1.9)
+
+The owner accepted supervised orchestration and automatic tracking only. The four transfers are recorded in the task map. M0-02 remains on hold and inspection-only.
+
 ## First session with Compass
 
 After checking SUP-01 development isolation, open a new Local Copilot Chat. Click Ask → Compass. Check the [current backlog](specs/001-local-print/tasks.md) before using the [original M0-02 planning prompt](../shared-copilot/docs/GDE-0003_2026-12-28_walk-2.1.7-forgemind-start_v01.html). See the [Walk 2.1.7 manual](../shared-copilot/docs/MAN-0004_2026-12-28_walk-2.1.7-user-manual_v01.html) for Atlas, Bastion and Probe handoffs. Keep T23 and T29 for broader qualification.
