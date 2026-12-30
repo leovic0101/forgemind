@@ -32,7 +32,8 @@
     #pause:checked ~ .flow li { animation-play-state: paused }
     @media (prefers-reduced-motion: reduce) { .flow li { animation: none } }
     .road .active { border-color: #ed762a }
-    #evidence { padding-left: 1.8rem }
+    #evidence { padding-left: 0; list-style: none }
+    #evidence li > span ~ span { display: block; margin-top: .35em }
     #evidence li { padding: .8rem; border-top: 1px solid #bcc9c5; overflow-wrap: anywhere }
     #evidence strong { color: #13594c; margin-right: .6em }
     #evidence code { display: block; margin: .35em 0 }
@@ -99,59 +100,59 @@
   <section>
     <h2>Evidence register</h2>
     <ol id="evidence">
-      <li id="E1"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>An operator asks “Can I print this bracket with the material I have?” The Mac checks the actual file, reports missing facts, offers orientations and settings with reasons</q></li>
-      <li id="E2"><strong>CONFIRMED</strong><span>Owner</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>The owner wants to see AI-assisted preparation working locally now, with no printer in the loop.</q></li>
-      <li id="E3"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>M0 produces no release evidence and records no requirement acceptance.</q></li>
-      <li id="E4"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/plan.md</code><q>An operator submits a synthetic bracket STL. ForgeMind Print measures it and asks for units.</q></li>
-      <li id="E5"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>`mm` or `in`). `UNKNOWN` withholds dimensional results.</q></li>
-      <li id="E6"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Submitted orientation plus two distinct rotations when feasible; exact transforms, extents, contact and support heuristics, tradeoffs, fit UNKNOWN.</q></li>
-      <li id="E7"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Current draft, accept/edit/reject/defer, optional rationale | Record DEV decision. Never preselect acceptance. Edits require recomputation and fresh review. Manual review works without a model.</q></li>
-      <li id="E8"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Oriented STL and DEV synthetic manifest with both geometry hashes, revision and transform under M0-D4. Verify transformed bounds on reinspection. No upload.</q></li>
-      <li id="E9"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>A terminal Console and a loopback Web Console both ship in M0. Both are thin front ends over one service layer. Neither may offer a capability the other lacks.</q></li>
-      <li id="E10"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>ForgeMind Agent receives only candidate IDs and derived report measurements</q></li>
-      <li id="E11"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Non-executable review ID and BLOCKED: no machine record, no slice, no validated G-code.</q></li>
-      <li id="E12"><strong>INFERRED</strong> <a href="#E6">VERIFIED E6</a> <a href="#E8">VERIFIED E8</a> <a href="#E11">VERIFIED E11</a></li>
-      <li id="E13"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Every item is open until full evidence is accepted.</q></li>
-      <li id="E14"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>M0-D1 through M0-D4 are recorded in ADR 0002.</q></li>
-      <li id="E15"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Controls are design obligations, not verified behavior.</q></li>
-      <li id="E16"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/plan.md</code><q>Inventory the Mac, isolation, slicer license and controller without device writes.</q></li>
-      <li id="E17"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P1 — offline core | Signed deployment, job ledger, UI, fake controller, local models and read-only status.</q></li>
-      <li id="E18"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P2 — design assistance | Geometry, reviewed machine record, profile copies and manual handoff.</q></li>
-      <li id="E19"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P3 — advisory release | Deterministic validation and offline recovery. AT-15–17 plus all applicable earlier tests. No write credentials.</q></li>
-      <li id="E20"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P4 — supervised single tool | Broker and exclusive adapter. AT-18–21 in simulation, then AT-22 for each enabled single-tool configuration.</q></li>
-      <li id="E21"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Repeat with both carriages, verified parks and dual process maps. Require separate operator qualification.</q></li>
-      <li id="E22"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>create a separate spec per approved extension, remap affected tests and repeat AT-23 through AT-31 before enabling it.</q></li>
-      <li id="E23"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>AI-generated and unverified, and the live model UNQUALIFIED.</q></li>
-      <li id="E24"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>This is internal storage, not an authenticated Console service.</q></li>
-      <li id="E25"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Empty request list observed in these tests only. End-to-end coverage awaits M0-14.</q></li>
-      <li id="E26"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>M0-06 waits for an enforced boundary.</q></li>
-      <li id="E27"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Run `PYTHONPATH=src python3 -B -m forgemind.console.bracket` from the root. Compare three faces of a fixed L bracket in the terminal. In-memory decisions only. No STL input, export, AI or device access.</q></li>
-      <li id="E28"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>`--scripted` is offline; `--ollama` requires explicit local-only confirmation. One advisory choice, no automatic selection. Tested with a scripted source and recording loopback fake only. Live model unverified.</q></li>
-      <li id="E29"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Interactive preparation for the fixed bracket. Explicit priority, evidence-based explanation, manual fallback, separate suggestion and operator decision.</q></li>
-      <li id="E30"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>One volatile service per session, one fixed M0-21 bracket. Both interfaces
+      <li id="E1">[E1] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>An operator asks “Can I print this bracket with the material I have?” The Mac checks the actual file, reports missing facts, offers orientations and settings with reasons</q></li>
+      <li id="E2">[E2] <strong>CONFIRMED</strong><span>Owner</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>The owner wants to see AI-assisted preparation working locally now, with no printer in the loop.</q></li>
+      <li id="E3">[E3] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>M0 produces no release evidence and records no requirement acceptance.</q></li>
+      <li id="E4">[E4] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/plan.md</code><q>An operator submits a synthetic bracket STL. ForgeMind Print measures it and asks for units.</q></li>
+      <li id="E5">[E5] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>`mm` or `in`). `UNKNOWN` withholds dimensional results.</q></li>
+      <li id="E6">[E6] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Submitted orientation plus two distinct rotations when feasible; exact transforms, extents, contact and support heuristics, tradeoffs, fit UNKNOWN.</q></li>
+      <li id="E7">[E7] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Current draft, accept/edit/reject/defer, optional rationale | Record DEV decision. Never preselect acceptance. Edits require recomputation and fresh review. Manual review works without a model.</q></li>
+      <li id="E8">[E8] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Oriented STL and DEV synthetic manifest with both geometry hashes, revision and transform under M0-D4. Verify transformed bounds on reinspection. No upload.</q></li>
+      <li id="E9">[E9] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>A terminal Console and a loopback Web Console both ship in M0. Both are thin front ends over one service layer. Neither may offer a capability the other lacks.</q></li>
+      <li id="E10">[E10] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>ForgeMind Agent receives only candidate IDs and derived report measurements</q></li>
+      <li id="E11">[E11] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Non-executable review ID and BLOCKED: no machine record, no slice, no validated G-code.</q></li>
+      <li id="E12">[E12] <strong>INFERRED</strong> <a href="#E6">VERIFIED E6</a> <a href="#E8">VERIFIED E8</a> <a href="#E11">VERIFIED E11</a></li>
+      <li id="E13">[E13] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Every item is open until full evidence is accepted.</q></li>
+      <li id="E14">[E14] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>M0-D1 through M0-D4 are recorded in ADR 0002.</q></li>
+      <li id="E15">[E15] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Controls are design obligations, not verified behavior.</q></li>
+      <li id="E16">[E16] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/plan.md</code><q>Inventory the Mac, isolation, slicer license and controller without device writes.</q></li>
+      <li id="E17">[E17] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P1 — offline core | Signed deployment, job ledger, UI, fake controller, local models and read-only status.</q></li>
+      <li id="E18">[E18] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P2 — design assistance | Geometry, reviewed machine record, profile copies and manual handoff.</q></li>
+      <li id="E19">[E19] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P3 — advisory release | Deterministic validation and offline recovery. AT-15–17 plus all applicable earlier tests. No write credentials.</q></li>
+      <li id="E20">[E20] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P4 — supervised single tool | Broker and exclusive adapter. AT-18–21 in simulation, then AT-22 for each enabled single-tool configuration.</q></li>
+      <li id="E21">[E21] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Repeat with both carriages, verified parks and dual process maps. Require separate operator qualification.</q></li>
+      <li id="E22">[E22] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>create a separate spec per approved extension, remap affected tests and repeat AT-23 through AT-31 before enabling it.</q></li>
+      <li id="E23">[E23] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>AI-generated and unverified, and the live model UNQUALIFIED.</q></li>
+      <li id="E24">[E24] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>This is internal storage, not an authenticated Console service.</q></li>
+      <li id="E25">[E25] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Empty request list observed in these tests only. End-to-end coverage awaits M0-14.</q></li>
+      <li id="E26">[E26] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>M0-06 waits for an enforced boundary.</q></li>
+      <li id="E27">[E27] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Run `PYTHONPATH=src python3 -B -m forgemind.console.bracket` from the root. Compare three faces of a fixed L bracket in the terminal. In-memory decisions only. No STL input, export, AI or device access.</q></li>
+      <li id="E28">[E28] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>`--scripted` is offline; `--ollama` requires explicit local-only confirmation. One advisory choice, no automatic selection. Tested with a scripted source and recording loopback fake only. Live model unverified.</q></li>
+      <li id="E29">[E29] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Interactive preparation for the fixed bracket. Explicit priority, evidence-based explanation, manual fallback, separate suggestion and operator decision.</q></li>
+      <li id="E30">[E30] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>One volatile service per session, one fixed M0-21 bracket. Both interfaces
 require `mm` or `in`, priority `contact` (largest contact, then shortest Z)
 or `height` (shortest Z, then largest contact), and source `manual`,
 `scripted` or `ollama`. Only `ollama` requires a fresh explicit local-only
 confirmation, including SUP-01, cloud disabled and external egress blocked.</q></li>
-      <li id="E31"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>`--scripted` runs a deterministic
+      <li id="E31">[E31] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>`--scripted` runs a deterministic
 stand-in, not AI. `--ollama` is a separate owner-run synthetic experiment.
 Require an explicit local-only checkpoint before contacting the daemon.
 The operator must first verify disabled cloud features and enforced egress
 restrictions outside the application. If uncertain, use manual mode.</q></li>
-      <li id="E32"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Every comparison creates a fresh revision and invalidates previous choices.
+      <li id="E32">[E32] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Every comparison creates a fresh revision and invalidates previous choices.
 Check the model's cited priority field and winning face independently.
 Derive the explanation and tradeoff from current Ledger measurements only.
 Keep source and suggestion separate from reviewed pose and outcome. Require
 explicit `accept`, `reject` or `defer`; no default.</q></li>
-      <li id="E33"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Retain DEV history only for this session.
+      <li id="E33">[E33] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Retain DEV history only for this session.
 Fit is UNKNOWN; only a simulated Guardian refusal is available.</q></li>
-      <li id="E34"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Session-only synthetic Web Console. Local sign-in, interactive 3D and side-by-side review, explicit decisions, history and refusal using the same service. Not M0-13 or interface qualification.</q></li>
-      <li id="E35"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>The 3D view rotates only the camera, never the approved geometry.</q></li>
-      <li id="E36"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>No production identity or device access. | Local malware or terminal observers could steal access. Use only a trusted private development terminal.</q></li>
-      <li id="E37"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>M0-24 is an owner-started, single-session loopback development tool, not
+      <li id="E34">[E34] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Session-only synthetic Web Console. Local sign-in, interactive 3D and side-by-side review, explicit decisions, history and refusal using the same service. Not M0-13 or interface qualification.</q></li>
+      <li id="E35">[E35] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>The 3D view rotates only the camera, never the approved geometry.</q></li>
+      <li id="E36">[E36] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>No production identity or device access. | Local malware or terminal observers could steal access. Use only a trusted private development terminal.</q></li>
+      <li id="E37">[E37] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>M0-24 is an owner-started, single-session loopback development tool, not
 the persistent-login M0-13 service. Bind to 127.0.0.1 on an ephemeral port.
 One-time terminal code exchanged by same-origin POST</q></li>
-      <li id="E38"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Only the login shell is public. Logout or 15 minutes idle ends the session;
+      <li id="E38">[E38] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Only the login shell is public. Logout or 15 minutes idle ends the session;
 restart for a new code. No secret in URLs, storage, logs or browser history.</q></li>
     </ol>
   </section>

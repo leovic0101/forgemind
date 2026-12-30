@@ -47,6 +47,8 @@ def check_markup(page):
     require([e.tag for e in root[0]] == ["meta", "meta", "meta", "title", "style"],
             "head order")
     require([e.attrib for e in root.iter("meta")] == list(META.values()), "metadata or CSP")
+    require((root[0].findtext("title") or "").strip(), "missing page title")
+    require((root[0].findtext("title") or "").strip(), "missing page title")
     ids = set()
     for el in root.iter():
         require(el.tag in TAGS, "unknown element: " + el.tag)
@@ -70,6 +72,19 @@ def check_markup(page):
     return root
 
 
+# Only reviewed action and observation pairs. New assumptions require review.
+VERIFICATION_STEPS = {
+    "E4": (
+        'Action: Replay fixture',
+        'Expected: The sample report shows one fixture result.',
+    ),
+    "E15": (
+        'Action: Compare the recorded peak memory and termination time of the oversized synthetic worker trial with the M0-S2 limits.',
+        'Expected: The trial records a peak of at most 2 GiB and termination within 60 seconds. Otherwise keep M0-S2 blocked, including when either measurement is absent.',
+    ),
+}
+
+
 def check_register(root, sources):
     registers = root.findall(".//ol[@id='evidence']")
     require(len(registers) == 1 and len(registers[0]), "missing or empty register")
@@ -77,6 +92,10 @@ def check_register(root, sources):
     for row in registers[0]:
         key = row.get("id", "")
         require(row.tag == "li" and re.fullmatch(r"E[1-9]\d*", key), "invalid row")
+        require(row.text == '[{}] '.format(key), "missing or mismatched evidence ID")
+        # Nested content could change rendered evidence after the checked prefix.
+        require(all(not len(field) and not (field.tail or "").strip() for field in row),
+                "unexpected content in evidence row")
         kind = row.findtext("strong")
         fields = [child.tag for child in row]
         if kind in ("VERIFIED", "CONFIRMED"):
@@ -93,14 +112,17 @@ def check_register(root, sources):
             require(len(fields) > 1 and fields == ["strong"] + ["a"] * (len(fields) - 1),
                     "missing inference basis")
         elif kind == "ASSUMED":
-            require(fields == ["strong", "span"] and row.findtext("span").strip(),
-                    "missing verification step")
+            require(fields == ["strong", "span", "span"], "action and observation required")
+            require(key == ("E4" if sources is FIXTURES else "E15"), "unexpected assumption")
+            require(tuple(el.text for el in row[1:]) == VERIFICATION_STEPS.get(key),
+                    "unreviewed verification step")
         else:
             raise ValueError("unknown evidence label")
         rows[key] = kind
     for link in root.iter("a"):
         target = link.get("href", "")
         require(target.startswith("#") and target[1:] in rows, "unresolved citation")
+        require(not len(link), "unexpected citation content")
         require(link.text == rows[target[1:]] + " " + target[1:], "citation label mismatch")
     for row in registers[0]:
         if rows[row.get("id")] == "INFERRED":
@@ -140,15 +162,60 @@ CONTROL = f"""<!doctype html>
 <title>Fixture</title><style>p {{ color: navy }}</style></head><body>
 <p>Example <a href="#E3">INFERRED E3</a></p>
 <ol id="evidence">
-<li id="E1"><strong>VERIFIED</strong><span>read</span><code>sample.md</code><q>Exact text</q></li>
-<li id="E2"><strong>CONFIRMED</strong><span>Owner</span><code>{ADR}</code><q>Decision</q></li>
-<li id="E3"><strong>INFERRED</strong><a href="#E1">VERIFIED E1</a><a href="#E2">CONFIRMED E2</a></li>
-<li id="E4"><strong>ASSUMED</strong><span>Replay fixture</span></li>
+<li id="E1">[E1] <strong>VERIFIED</strong><span>read</span><code>sample.md</code><q>Exact text</q></li>
+<li id="E2">[E2] <strong>CONFIRMED</strong><span>Owner</span><code>{ADR}</code><q>Decision</q></li>
+<li id="E3">[E3] <strong>INFERRED</strong><a href="#E1">VERIFIED E1</a><a href="#E2">CONFIRMED E2</a></li>
+<li id="E4">[E4] <strong>ASSUMED</strong><span>Action: Replay fixture</span><span>Expected: The sample report shows one fixture result.</span></li>
 </ol></body></html>"""
 FIXTURES = {"sample.md": "Exact text", ADR: "Decision"}
 
 
 class TestM0Docs(unittest.TestCase):
+    def test_AT_29_VER_02_reject_unverifiable_steps(self):
+        root = check_markup(CONTROL)
+        row = root.find(".//li[@id='E4']")
+        for text in ("banana", " ", "Do something", "Verify it"):
+            with self.subTest(text=text):
+                step = row.find("span")
+                original = step.text
+                try:
+                    step.text = text
+                    with self.assertRaises(ValueError):
+                        check_register(root, FIXTURES)
+                finally:
+                    step.text = original
+
+    def test_AT_29_VER_02_reject_hidden_evidence_changes(self):
+        for tag, text in (("q", "Exact text"), ("code", "sample.md"),
+                          ("strong", "VERIFIED"), ("a", "INFERRED E3"),
+                          ("span", "read")):
+            extra = "<em> fabricated</em>"
+            with self.subTest(tag=tag):
+                before = text + "</" + tag + ">"
+                changed = CONTROL.replace(before, text + extra + "</" + tag + ">", 1)
+                self.assertNotEqual(changed, CONTROL)
+                with self.assertRaises(ValueError):
+                    check_register(check_markup(changed), FIXTURES)
+        with self.assertRaises(ValueError):
+            check_register(check_markup(CONTROL.replace("</q>", "</q> invented", 1)), FIXTURES)
+
+    def test_AT_29_VER_02_visible_ids(self):
+        root = check_markup(CONTROL)
+        row = root.find(".//li[@id='E1']")
+        for label in ("", "E21 ", "E1 extra"):
+            with self.subTest(label=label):
+                row.text = label
+                with self.assertRaises(ValueError):
+                    check_register(root, FIXTURES)
+
+    def test_AT_01_NET_04_reject_unrenderable_title(self):
+        for title in ("<title/>", "<title></title>", "<title> </title>"):
+            with self.subTest(title=title):
+                changed = CONTROL.replace("<title>Fixture</title>", title)
+                self.assertNotEqual(changed, CONTROL)
+                with self.assertRaises(ValueError):
+                    check_markup(changed)
+
     def test_AT_01_NET_04_AT_29_VER_02_AT_04_OPS_05_offline_pages(self):
         sources = {}
         for name in SOURCES:
@@ -193,7 +260,10 @@ class TestM0Docs(unittest.TestCase):
             ('<a href="#E1">VERIFIED E1</a><a href="#E2">CONFIRMED E2</a>', ""),
             ('href="#E2">CONFIRMED E2', 'href="#E4">ASSUMED E4'),
             ('href="#E1">VERIFIED E1', 'href="#E3">INFERRED E3'),
-            ("Replay fixture", " "), ("#E3", "#E8"), ("#E3", "https://example.invalid"),
+            ("Replay fixture", " "), ("Action: Replay fixture", "banana"),
+            ("Expected: The sample report shows one fixture result.", "Expected: banana"),
+            ("<span>Expected: The sample report shows one fixture result.</span>", ""),
+            ("Action: Replay fixture", "Action: <em>Replay fixture</em>"), ("#E3", "#E8"), ("#E3", "https://example.invalid"),
             ("INFERRED E3", "VERIFIED E3"), ('<a href="#E3">INFERRED E3</a>', ""),
         ):
             with self.subTest(before=before, after=after):

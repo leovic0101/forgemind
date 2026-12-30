@@ -37,7 +37,8 @@
     @media (prefers-reduced-motion: reduce) { .flow li { animation: none } }
     .risks { padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); list-style: none }
     .risks li { border-left-color: #bc4508 }
-    #evidence { padding-left: 1.8rem }
+    #evidence { padding-left: 0; list-style: none }
+    #evidence li > span ~ span { display: block; margin-top: .35em }
     #evidence li { padding: .8rem; border-top: 1px solid #bcc9c5; overflow-wrap: anywhere }
     #evidence strong { color: #13594c; margin-right: .6em }
     #evidence code { display: block; margin: .35em 0 }
@@ -105,78 +106,78 @@
   <section>
     <h2>Evidence register</h2>
     <ol id="evidence">
-      <li id="E21"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>This is internal storage, not an authenticated Console service.</q></li>
-      <li id="E22"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Empty request list observed in these tests only. End-to-end coverage awaits M0-14.</q></li>
-      <li id="E23"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>records measured oversized-input rejection and the failed memory-limit attempts. The owner selected an offline guest for evaluation only.</q></li>
-      <li id="E24"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Compare three faces of a fixed L bracket in the terminal. In-memory decisions only. No STL input, export, AI or device access.</q></li>
-      <li id="E25"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>`--scripted` is offline; `--ollama` requires explicit local-only confirmation. One advisory choice, no automatic selection. Tested with a scripted source and recording loopback fake only. Live model unverified.</q></li>
-      <li id="E26"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Unavailability, invalid responses or missing evidence withhold the suggestion
+      <li id="E21">[E21] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>This is internal storage, not an authenticated Console service.</q></li>
+      <li id="E22">[E22] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Empty request list observed in these tests only. End-to-end coverage awaits M0-14.</q></li>
+      <li id="E23">[E23] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>records measured oversized-input rejection and the failed memory-limit attempts. The owner selected an offline guest for evaluation only.</q></li>
+      <li id="E24">[E24] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Compare three faces of a fixed L bracket in the terminal. In-memory decisions only. No STL input, export, AI or device access.</q></li>
+      <li id="E25">[E25] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>`--scripted` is offline; `--ollama` requires explicit local-only confirmation. One advisory choice, no automatic selection. Tested with a scripted source and recording loopback fake only. Live model unverified.</q></li>
+      <li id="E26">[E26] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Unavailability, invalid responses or missing evidence withhold the suggestion
 and visibly return control to the operator.</q></li>
-      <li id="E1"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Design for synthetic development only. These are required
+      <li id="E1">[E1] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Design for synthetic development only. These are required
 controls and planned negative tests, not observations or release evidence.</q></li>
-      <li id="E2"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>M0 produces no release evidence and records no requirement acceptance.</q></li>
-      <li id="E3"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>A print request terminates in ForgeMind Guardian. There is no device
+      <li id="E2">[E2] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>M0 produces no release evidence and records no requirement acceptance.</q></li>
+      <li id="E3">[E3] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>A print request terminates in ForgeMind Guardian. There is no device
    adapter, address, credential, dispatch operation or route. ForgeMind Verify
    observes the fake and checks development assertions, never human consent.</q></li>
-      <li id="E4"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>The terminal and authenticated loopback web UI use one ForgeMind
+      <li id="E4">[E4] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>The terminal and authenticated loopback web UI use one ForgeMind
    Core service. Neither front end owns policy or writes the database directly.</q></li>
-      <li id="E5"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>ForgeMind Core binds actor and job scope, and asks ForgeMind Ledger to
+      <li id="E5">[E5] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>ForgeMind Core binds actor and job scope, and asks ForgeMind Ledger to
    commit originals, revisions, reports and DEV decisions. Only trusted local
    service code can open that store. A file digest does not authorize access.</q></li>
-      <li id="E6"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>ForgeMind Print receives bounded bytes and explicit units in an isolated
+      <li id="E6">[E6] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>ForgeMind Print receives bounded bytes and explicit units in an isolated
    worker without network, credentials, store or export access.</q></li>
-      <li id="E7"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>A separate
+      <li id="E7">[E7] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>A separate
    restricted writer exports the reviewed geometry and manifest only.</q></li>
-      <li id="E8"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>ForgeMind Agent receives derived measurements and scoped candidate IDs.
+      <li id="E8">[E8] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>ForgeMind Agent receives derived measurements and scoped candidate IDs.
    A scripted fake or the pinned loopback model returns untrusted proposals.
    Neither can update measurements, adopt a choice or authorize an action.</q></li>
-      <li id="E9"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>ForgeMind Verify checks an empty recording fake after
+      <li id="E9">[E9] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>ForgeMind Verify checks an empty recording fake after
 successes and failures. Compare ledger histories across the two interfaces</q></li>
-      <li id="E10"><strong>INFERRED</strong> <a href="#E4">VERIFIED E4</a> <a href="#E9">VERIFIED E9</a></li>
-      <li id="E11"><strong>CONFIRMED</strong><span>Owner</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>Model `gpt-oss:20b`. Architecture `gpt-oss`, 20.9B parameters, quantization MXFP4</q></li>
-      <li id="E12"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>A scripted stand-in model drives all automated tests. The live model is an unqualified candidate until the PLT-04 comparison with a Qwen3 candidate (T08), and the interface says so.</q></li>
-      <li id="E13"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>one offered string ID and
+      <li id="E10">[E10] <strong>INFERRED</strong> <a href="#E4">VERIFIED E4</a> <a href="#E9">VERIFIED E9</a></li>
+      <li id="E11">[E11] <strong>CONFIRMED</strong><span>Owner</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>Model `gpt-oss:20b`. Architecture `gpt-oss`, 20.9B parameters, quantization MXFP4</q></li>
+      <li id="E12">[E12] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/decisions/0002-m0-demonstration-milestone.md</code><q>A scripted stand-in model drives all automated tests. The live model is an unqualified candidate until the PLT-04 comparison with a Qwen3 candidate (T08), and the interface says so.</q></li>
+      <li id="E13">[E13] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>one offered string ID and
 a nonempty list of distinct string keys present for that candidate. No prose,
 new numbers, file references, actions or extra fields.</q></li>
-      <li id="E14"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Restrict output to known candidate IDs and cited keys; display only current Ledger measurements. | A valid ranking can still be poor.</q></li>
-      <li id="E15"><strong>ASSUMED</strong><span>M0-S2: run an oversized synthetic input in the isolated worker. Measure peak memory against 2 GiB and termination time against 60 seconds; document any unenforceable limit.</span></li>
-      <li id="E16"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Pin model digest and numeric loopback endpoint, disable cloud, proxies, redirects and pulls; enforce egress outside the model. | Compromised local inference or host.</q></li>
-      <li id="E17"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>A units change makes both stale in the same SQLite
+      <li id="E14">[E14] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Restrict output to known candidate IDs and cited keys; display only current Ledger measurements. | A valid ranking can still be poor.</q></li>
+      <li id="E15">[E15] <strong>ASSUMED</strong><span>Action: Compare the recorded peak memory and termination time of the oversized synthetic worker trial with the M0-S2 limits.</span><span>Expected: The trial records a peak of at most 2 GiB and termination within 60 seconds. Otherwise keep M0-S2 blocked, including when either measurement is absent.</span></li>
+      <li id="E16">[E16] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Pin model digest and numeric loopback endpoint, disable cloud, proxies, redirects and pulls; enforce egress outside the model. | Compromised local inference or host.</q></li>
+      <li id="E17">[E17] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>A units change makes both stale in the same SQLite
   transaction. Retain historical bytes and links. Reject stale or foreign
   references even when the bytes or units match again.</q></li>
-      <li id="E18"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Fixed approved root, generated names, no-follow component traversal and exclusive creation, no parent creation. | External replacement or copying after export.</q></li>
-      <li id="E19"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P3 — advisory release | Deterministic validation and offline recovery.</q></li>
-      <li id="E20"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P4 — supervised single tool | Broker and exclusive adapter. AT-18–21 in simulation, then AT-22 for each enabled single-tool configuration.</q></li>
-      <li id="E27"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>The first `back` control aborted with `INVALID_INPUT: unexpected stream frame` (exit 1); zero scored trials.</q></li>
-      <li id="E28"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Record first generated and first answer chunk latency separately, never
+      <li id="E18">[E18] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Fixed approved root, generated names, no-follow component traversal and exclusive creation, no parent creation. | External replacement or copying after export.</q></li>
+      <li id="E19">[E19] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P3 — advisory release | Deterministic validation and offline recovery.</q></li>
+      <li id="E20">[E20] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/spec.md</code><q>P4 — supervised single tool | Broker and exclusive adapter. AT-18–21 in simulation, then AT-22 for each enabled single-tool configuration.</q></li>
+      <li id="E27">[E27] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>The first `back` control aborted with `INVALID_INPUT: unexpected stream frame` (exit 1); zero scored trials.</q></li>
+      <li id="E28">[E28] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Record first generated and first answer chunk latency separately, never
 the chunks. Count invalid or length-limited proposals against both rates.
 Quality means choosing the largest contact area, then the lowest Z on ties.
 The 15 s target is descriptive, not a gate. No model output is actionable.</q></li>
-      <li id="E29"><strong>INFERRED</strong> <a href="#E28">VERIFIED E28</a> <a href="#E32">VERIFIED E32</a></li>
-      <li id="E30"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Two unscored warm-up controls constrain the same prompt to different single
+      <li id="E29">[E29] <strong>INFERRED</strong> <a href="#E28">VERIFIED E28</a> <a href="#E32">VERIFIED E32</a></li>
+      <li id="E30">[E30] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Two unscored warm-up controls constrain the same prompt to different single
 candidate IDs. Observed compliance is evidence, not proof of enforcement.</q></li>
-      <li id="E31"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Stop on critical or unknown host pressure. | Point samples can miss transient pressure; compliance does not establish model qualification.</q></li>
-      <li id="E32"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>require `mm` or `in`, priority `contact` (largest contact, then shortest Z)
+      <li id="E31">[E31] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Stop on critical or unknown host pressure. | Point samples can miss transient pressure; compliance does not establish model qualification.</q></li>
+      <li id="E32">[E32] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>require `mm` or `in`, priority `contact` (largest contact, then shortest Z)
 or `height` (shortest Z, then largest contact), and source `manual`,
 `scripted` or `ollama`. Only `ollama` requires a fresh explicit local-only
 confirmation, including SUP-01, cloud disabled and external egress blocked.</q></li>
-      <li id="E33"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Every comparison creates a fresh revision and invalidates previous choices.
+      <li id="E33">[E33] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Every comparison creates a fresh revision and invalidates previous choices.
 Check the model's cited priority field and winning face independently.
 Derive the explanation and tradeoff from current Ledger measurements only.
 Keep source and suggestion separate from reviewed pose and outcome.</q></li>
-      <li id="E34"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Reject stale writes and withhold conflicting advice; preserve manual review.</q></li>
-      <li id="E35"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Each mutation requires
+      <li id="E34">[E34] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Reject stale writes and withhold conflicting advice; preserve manual review.</q></li>
+      <li id="E35">[E35] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>Each mutation requires
 the current integer version, starting at 0. Increment on success, reject
 stale or replayed submissions. Retain DEV history only for this session.
 Fit is UNKNOWN; only a simulated Guardian refusal is available.</q></li>
-      <li id="E36"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>M0-24 is an owner-started, single-session loopback development tool, not
+      <li id="E36">[E36] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-interfaces.md</code><q>M0-24 is an owner-started, single-session loopback development tool, not
 the persistent-login M0-13 service. Bind to 127.0.0.1 on an ephemeral port.
 One-time terminal code exchanged by same-origin POST for a fresh HttpOnly
 SameSite=Strict session. Require exact Host, exact Origin on POST, JSON,
 CSRF and live session for mutations. No permissive CORS or external assets.
 Only the login shell is public. Logout or 15 minutes idle ends the session;</q></li>
-      <li id="E37"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Session-only synthetic Web Console. Local sign-in, interactive 3D and side-by-side review, explicit decisions, history and refusal using the same service. Not M0-13 or interface qualification.</q></li>
-      <li id="E38"><strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Local malware or terminal observers could steal access. Use only a trusted private development terminal. | Wrong Host, foreign Origin, missing CSRF, reused code, expired session, unknown routes and duplicate fields must not change state or start inference.</q></li>
+      <li id="E37">[E37] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/tasks.md</code><q>Session-only synthetic Web Console. Local sign-in, interactive 3D and side-by-side review, explicit decisions, history and refusal using the same service. Not M0-13 or interface qualification.</q></li>
+      <li id="E38">[E38] <strong>VERIFIED</strong><span>read</span><code>specs/001-local-print/contracts/m0-threat-model.md</code><q>Local malware or terminal observers could steal access. Use only a trusted private development terminal. | Wrong Host, foreign Origin, missing CSRF, reused code, expired session, unknown routes and duplicate fields must not change state or start inference.</q></li>
     </ol>
   </section>
 </main>
