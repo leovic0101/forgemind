@@ -1,6 +1,23 @@
-# M0-04 · Open for verification
+# M0-04 · Open for remediation of both findings
 
 [Task](../../specs/001-local-print/tasks.md) · [Handoffs](../../specs/001-local-print/handoffs.jsonl) · [Map](../task-map.html)
+
+## Owner direction · 30 December 2026
+
+Walk 2.1.11 run bb547e5771cb established ten verified transfers. DEC-0015 accepts the supervised workflow only. The owner kept both findings in M0-04. Probe owns verification. No product change or acceptance is recorded here.
+
+- [ ] **M0-04-A · Motion controls.** A later CSS rule can override Pause and reduced motion while static checks pass. Add a regression test that detects both effects in a browser.
+- [ ] **M0-04-B · Evidence visibility.** All 38 register entries can be hidden while checks still pass. Require readable, reachable evidence for every cited entry.
+
+### Reproduce before fixing
+
+1. In a fresh temporary directory run the two motion scripts described in Shared Copilot docs/specs/walk-2.1.11.md. Keep the originals unchanged. Use offline Chromium and local dependencies.
+2. Verify the unmodified architecture page first. Focus Pause and press Space. Expect paused animation. Emulate reduced motion and expect zero active animations. Confirm all 38 evidence rows are visible.
+3. Repeat on override.html. The synthetic late rules currently leave the first animation running in both cases. Repeat the visibility check on hidden.html. All 38 rows exist but zero are visible. The existing static checks accept both copies.
+4. Add failing regression cases for both gaps and passing controls for both original pages. Require each mutation to fail for its intended reason. If a future validator rejects a mutation earlier, record that change and retain independent browser coverage.
+5. Run the full development suite, record results and complete the human checks below. Keep both items open until the fixes and verification evidence are reviewed.
+
+## Previous remediation
 
 Walk 2.1.10 run 54425f2df943, 30 December 2026. Probe examined the original documents, Forge chose reviewed edits and Sentinel recommended keeping the task open. Compass returned the results to the owner. The owner accepted Walk coordination and tracking only under DEC-0014. See Shared Copilot VAL-0027 for the six verified transfers.
 
