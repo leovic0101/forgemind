@@ -1,13 +1,27 @@
-# M0-04 · Open for remediation of both findings
+# M0-04 · CSS fixes accepted · citation coverage open
 
 [Task](../../specs/001-local-print/tasks.md) · [Handoffs](../../specs/001-local-print/handoffs.jsonl) · [Map](../task-map.html)
 
-## Owner direction · 30 December 2026
+## Current result · Walk 2.1.12 · 30 December 2026
+
+The owner accepted M0-04-A and B with animation retained on 30 December 2026 (Crewcendo DEC-0016). This decision covers the two regression fixes only. Run 736c1e4cb735 left both pages unchanged. The old markup checks alone accepted all ten late CSS changes. The additional test in tests/test_m0_style_guard.py checks the reviewed style text of each original after markup, register and motion validation. It rejected all ten changes. Even whitespace edits to the reviewed style text can require review. Any intentional style edit needs independent review before replacing a digest. This is a review control, not proof that a particular style is accessible.
+
+1. Run `python3 -B tools/check.py` from ForgeMind. Confirm both test_M0_04_VER_02_NET_04 tests appear and pass. This run passed 17 verification tests and 114 development tests. Running test_m0_docs.py alone skips this protection.
+2. With local Playwright and Chromium available, run `node tools/check_m0_browser.cjs /absolute/path/to/playwright /absolute/path/to/chromium-executable`. Use the installed Node module directory and compatible executable. No download or service is required. Expect two PASS lines per page and exit zero. This separate browser check requires development tools outside the Python suite.
+3. Confirm 38 visible entries, 47 links and keyboard access to all 38 targets per page. Expect 37 overview quotes and 35 architecture quotes. Inferred entries use links and E15 in architecture carries a procedure. Space pauses and resumes, reduced motion stops animation and narrow layouts fit at 650, 390 and 320 pixels.
+4. Confirm seven altered copies per page fail the intended behavior in memory. They force motion during Pause or Reduce Motion, hide the register or its quotes, make rows transparent, remove rows from layout or hide the register by visibility. The browser uses scan for overview and trace for architecture. The static tests use trace for both to check stylesheet drift only.
+5. Before a future digest update, review the CSS diff and both rendered pages, repeat the human checks below and record the reviewer and results. Compute SHA-256 over the UTF-8 text between the single style tags using the same newline handling as the test. Repeat both suites after the update. Never automatically refresh expected hashes.
+
+### Open · Citation coverage · Probe and Scribe
+
+Probe and Sentinel flagged another gap. In memory, insert `<section>Uncited synthetic assertion.</section>` before the closing body on either original and call test_m0_style_guard.validate with the page name and changed text. Both copies pass. Define which visible claims require citations and test direct text, headings and captions with supported and unsupported controls. No false assertion was established in the originals. M0-01 remains open. Do not close M0-04 based on these two CSS fixes.
+
+## Historical owner direction · 30 December 2026
 
 Walk 2.1.11 run bb547e5771cb established ten verified transfers. DEC-0015 accepts the supervised workflow only. The owner kept both findings in M0-04. Probe owns verification. No product change or acceptance is recorded here.
 
-- [ ] **M0-04-A · Motion controls.** A later CSS rule can override Pause and reduced motion while static checks pass. Add a regression test that detects both effects in a browser.
-- [ ] **M0-04-B · Evidence visibility.** All 38 register entries can be hidden while checks still pass. Require readable, reachable evidence for every cited entry.
+- [x] **M0-04-A · Motion controls.** A later CSS rule can override Pause and reduced motion while static checks pass. Add a regression test that detects both effects in a browser.
+- [x] **M0-04-B · Evidence visibility.** All 38 register entries can be hidden while checks still pass. Require readable, reachable evidence for every cited entry.
 
 ### Reproduce before fixing
 
@@ -15,7 +29,7 @@ Walk 2.1.11 run bb547e5771cb established ten verified transfers. DEC-0015 accept
 2. Verify the unmodified architecture page first. Focus Pause and press Space. Expect paused animation. Emulate reduced motion and expect zero active animations. Confirm all 38 evidence rows are visible.
 3. Repeat on override.html. The synthetic late rules currently leave the first animation running in both cases. Repeat the visibility check on hidden.html. All 38 rows exist but zero are visible. The existing static checks accept both copies.
 4. Add failing regression cases for both gaps and passing controls for both original pages. Require each mutation to fail for its intended reason. If a future validator rejects a mutation earlier, record that change and retain independent browser coverage.
-5. Run the full development suite, record results and complete the human checks below. Keep both items open until the fixes and verification evidence are reviewed.
+5. Run the full development suite, record results and complete the human checks below. Both fixes were accepted under DEC-0016. Record any new regression separately.
 
 ## Previous remediation
 

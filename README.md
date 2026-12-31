@@ -11,7 +11,7 @@ Start with [requirements](specs/001-local-print/spec.md), [implementation plan](
 
 Open [ForgeMind.code-workspace](ForgeMind.code-workspace) with the adjacent Crewcendo checkout mounted. After checking SUP-01 development isolation, use Local → Ask with a named Copilot model and send `@walkteam TASK-ID objective` for an eligible development task. Use the [Crewcendo operator guide](https://github.com/leovic0101/crewcendo/blob/main/docs/specs/walk-2.1.11.md). Ordinary agent picker handoffs remain manual.
 
-M0-04 stays open for both motion and visibility regressions. See the [handoff record](specs/001-local-print/handoffs.jsonl) and [remediation checklist](docs/agents/m0-04-remediation.md). M0-02 remains on hold and inspection-only.
+Walk 2.1.12 accepted both CSS fixes with animation retained. M0-04 stays open for uncited claims. [Release guide](https://github.com/leovic0101/crewcendo/blob/v2.1.12/docs/specs/walk-2.1.12.md). See the [handoff record](specs/001-local-print/handoffs.jsonl) and [remediation checklist](docs/agents/m0-04-remediation.md). M0-02 remains on hold and inspection-only.
 
 | Component | Package | Responsibility |
 |---|---|---|
