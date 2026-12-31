@@ -11,7 +11,7 @@
   "python.envFile": "${workspaceFolder}/.vscode/test.env",
   "chat.agentFilesLocations": {
     ".github/agents": true,
-    "../shared-copilot/agents": true
+    "../Crewcendo/agents": true
   },
   "chat.promptFilesLocations": {
     ".github/prompts": true

@@ -11,7 +11,7 @@ Walk 2.1.11 run bb547e5771cb established ten verified transfers. DEC-0015 accept
 
 ### Reproduce before fixing
 
-1. In a fresh temporary directory run the two motion scripts described in Shared Copilot docs/specs/walk-2.1.11.md. Keep the originals unchanged. Use offline Chromium and local dependencies.
+1. In a fresh temporary directory run the two motion scripts described in Crewcendo docs/specs/walk-2.1.11.md. Keep the originals unchanged. Use offline Chromium and local dependencies.
 2. Verify the unmodified architecture page first. Focus Pause and press Space. Expect paused animation. Emulate reduced motion and expect zero active animations. Confirm all 38 evidence rows are visible.
 3. Repeat on override.html. The synthetic late rules currently leave the first animation running in both cases. Repeat the visibility check on hidden.html. All 38 rows exist but zero are visible. The existing static checks accept both copies.
 4. Add failing regression cases for both gaps and passing controls for both original pages. Require each mutation to fail for its intended reason. If a future validator rejects a mutation earlier, record that change and retain independent browser coverage.
@@ -19,7 +19,7 @@ Walk 2.1.11 run bb547e5771cb established ten verified transfers. DEC-0015 accept
 
 ## Previous remediation
 
-Walk 2.1.10 run 54425f2df943, 30 December 2026. Probe examined the original documents, Forge chose reviewed edits and Sentinel recommended keeping the task open. Compass returned the results to the owner. The owner accepted Walk coordination and tracking only under DEC-0014. See Shared Copilot VAL-0027 for the six verified transfers.
+Walk 2.1.10 run 54425f2df943, 30 December 2026. Probe examined the original documents, Forge chose reviewed edits and Sentinel recommended keeping the task open. Compass returned the results to the owner. The owner accepted Walk coordination and tracking only under DEC-0014. See Crewcendo VAL-0027 for the six verified transfers.
 
 - [x] Require an approved action and observable result for each ASSUMED entry. Blank and meaningless steps fail. Reviewed wording must be updated deliberately for future assumptions.
 - [x] Show stable evidence IDs on both pages. Check 38 entries and 47 links per page, keyboard focus, Back, animation, reduced motion and narrow layouts in offline Chromium.

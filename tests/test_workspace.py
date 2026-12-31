@@ -10,7 +10,7 @@ class Workspace(unittest.TestCase):
         for f in ("ForgeMind.code-workspace", ".vscode/settings.json"):
             obj=json.loads(Path(f).read_text())
             settings=obj.get("settings",obj)
-            for folder in (".github/agents","../shared-copilot/agents"):
+            for folder in (".github/agents","../Crewcendo/agents"):
                 self.assertTrue(settings["chat.agentFilesLocations"][folder])
             self.assertTrue(settings["chat.promptFilesLocations"][".github/prompts"])
             for name in names:

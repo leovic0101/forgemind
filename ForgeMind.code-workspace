@@ -4,7 +4,7 @@
       "path": "."
     },
     {
-      "path": "../shared-copilot"
+      "path": "../Crewcendo"
     },
     {
       "path": "../juriscope/juriscope"
@@ -13,7 +13,7 @@
   "settings": {
     "chat.agentFilesLocations": {
       ".github/agents": true,
-      "../shared-copilot/agents": true
+      "../Crewcendo/agents": true
     },
     "chat.promptFilesLocations": {
       ".github/prompts": true
@@ -43,7 +43,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/guard.py",
           "ask",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
@@ -72,7 +72,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/guard.py",
           "verify",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
@@ -101,7 +101,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/planner.py",
           "package",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
@@ -130,7 +130,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/planner.py",
           "inspect",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
@@ -159,7 +159,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/source.py",
           "discover",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
@@ -188,7 +188,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/source.py",
           "review",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
@@ -217,7 +217,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/center.py",
           "validate",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
@@ -246,7 +246,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/center.py",
           "snapshot",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
@@ -275,7 +275,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/center.py",
           "operator",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"
@@ -304,7 +304,7 @@
           "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin/center.py",
           "test",
           "${workspaceFolder:forgemind}",
-          "${workspaceFolder:shared-copilot}"
+          "${workspaceFolder:Crewcendo}"
         ],
         "options": {
           "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.5/bin"

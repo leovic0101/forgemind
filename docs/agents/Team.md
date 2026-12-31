@@ -14,7 +14,7 @@ Scribe keeps the roadmap and validation documentation in sync at milestones and 
 
 ## Shared installation
 
-The ten roles live in `/Volumes/dev/development/shared-copilot/agents`. Both workspace and folder settings use a relative location from this project root. If moved, recalculate that path in both settings files. Mount the development volume before opening the project. Keep safety constraints in project policy and role guides. The source digests document the original migration only.
+The ten roles live in `/Volumes/dev/development/Crewcendo/agents`. Both workspace and folder settings use a relative location from this project root. If moved, recalculate that path in both settings files. Mount the development volume before opening the project. Keep safety constraints in project policy and role guides. The source digests document the original migration only.
 
 ## Read-only specialists
 
